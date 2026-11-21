@@ -34,7 +34,7 @@ on:
 
 jobs:
   cleanup:
-    runs-on: ubuntu-slim 
+    runs-on: docker
     
     steps:
       - name: Check inputs and tools

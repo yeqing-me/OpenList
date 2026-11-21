@@ -21,7 +21,7 @@ jobs:
   cleanup_dev:
     name: Clean previous dev images
     needs: build_binary
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Delete previous dev image versions
         env:
@@ -67,7 +67,7 @@ jobs:
 
   build_binary:
     name: Build Binaries for Docker Dev
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -112,7 +112,7 @@ jobs:
       - build_binary
       - cleanup_dev
     name: Dev Docker image
-    runs-on: ubuntu-latest
+    runs-on: docker
     permissions:
       packages: write
     strategy:
