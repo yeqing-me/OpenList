@@ -18,16 +18,15 @@ type Addition struct {
 	JgOpenId     string `json:"jg_open_id" help:"Optional push id reported by the official client"`
 	UserFinger   string `json:"user_finger" help:"Device fingerprint sent with login requests, generated and kept automatically when empty"`
 	driver.RootID
-	OrderBy         string `json:"order_by" type:"select" options:"filename,filesize,lastOpTime" default:"filename"`
-	OrderDirection  string `json:"order_direction" type:"select" options:"asc,desc" default:"asc"`
-	Type            string `json:"type" type:"select" options:"personal,family" default:"personal"`
-	FamilyID        string `json:"family_id"`
-	UploadMethod    string `json:"upload_method" type:"select" options:"stream,rapid,old" default:"stream"`
-	UploadThread    string `json:"upload_thread" default:"3" help:"1<=thread<=32"`
-	FamilyTransfer  bool   `json:"family_transfer"`
-	RapidUpload     bool   `json:"rapid_upload"`
-	NoUseOcr        bool   `json:"no_use_ocr"`
-	GenerateTorrent bool   `json:"generate_torrent" help:"Generate torrent file with CAS extension after upload"`
+	OrderBy        string `json:"order_by" type:"select" options:"filename,filesize,lastOpTime" default:"filename"`
+	OrderDirection string `json:"order_direction" type:"select" options:"asc,desc" default:"asc"`
+	Type           string `json:"type" type:"select" options:"personal,family" default:"personal"`
+	FamilyID       string `json:"family_id"`
+	UploadMethod   string `json:"upload_method" type:"select" options:"stream,rapid,old" default:"stream"`
+	UploadThread   string `json:"upload_thread" default:"3" help:"1<=thread<=32"`
+	FamilyTransfer bool   `json:"family_transfer"`
+	RapidUpload    bool   `json:"rapid_upload"`
+	NoUseOcr       bool   `json:"no_use_ocr"`
 }
 
 var config = driver.Config{

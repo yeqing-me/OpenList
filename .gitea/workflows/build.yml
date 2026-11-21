@@ -8,7 +8,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # 媒体库相关的安全/配额/迁移测试单独跑一次，不必跟随 7 个构建目标重复执行
   test:
     name: Unit tests
     runs-on: docker
@@ -27,7 +26,7 @@ jobs:
           go-version: "1.27.3"
 
       - name: Go test
-        run: go test ./internal/db/... ./internal/transcode/... ./internal/media/... ./internal/fs/... ./server/handles/... ./server/common/... ./pkg/torrent/...
+        run: go test ./internal/db/... ./internal/fs/... ./server/handles/... ./server/common/... ./pkg/torrent/...
 
   build:
     strategy:
