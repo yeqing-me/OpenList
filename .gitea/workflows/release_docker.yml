@@ -46,7 +46,7 @@ jobs:
         run: |
           SERVER="${GITHUB_SERVER_URL#https://}"
           git clone --depth 1 --branch "$REF" \
-            "https://yeqing:${GITEA_TOKEN}@${SERVER}/${GITHUB_REPOSITORY}.git" .
+            "https://${GITEA_TOKEN}@${SERVER}/${GITHUB_REPOSITORY}.git" .
 
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
