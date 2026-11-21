@@ -25,7 +25,7 @@ jobs:
 
       - name: Create single commit and push
         run: |
-          git config user.name "GitHub Actions"
+          git config user.name "Gitea Actions"
           git config user.email "actions@github.com"
           
           # Create a new branch

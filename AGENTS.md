@@ -1,26 +1,9 @@
 # Agent Instructions
 
-## Issues
-
-Before creating an issue, review the available issue templates in the `.github` directory.
-
-When drafting the issue:
-
-- Use the most appropriate template.
-- Follow the template structure.
-- Fill in all required sections.
-- Remove sections that the template explicitly marks as optional or not applicable.
-- Do not invent reproduction steps, logs, screenshots, or expected behavior.
-
 ## Pull Requests
-
-Before creating a pull request, read `.github/PULL_REQUEST_TEMPLATE.md`.
 
 When drafting the pull request:
 
-- Follow the template structure.
-- Use the title format required by the template.
-- Fill in or remove each section according to the template guidance.
 - Include testing details, or explain why testing was not run.
 - Do not invent testing results.
 - Do not claim validation, verification, or review steps that were not actually performed.

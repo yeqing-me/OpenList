@@ -1,12 +1,10 @@
 name: Beta Release builds
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -22,40 +20,35 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Create or update ref
-        id: create-or-update-ref
-        uses: ovsds/create-or-update-ref-action@f66e3f24fa250e50da7d3e599bae67bc3f749a5e # v1
-        with:
-          ref: tags/beta
-          sha: ${{ github.sha }}
-
-      - name: Delete beta tag
-        run: git tag -d beta
-        continue-on-error: true
-
-      - name: changelog # or changelogithub@0.12 if ensure the stable result
+      - name: changelog
         id: changelog
         run: |
-          git tag -l
-          npx changelogithub --output CHANGELOG.md
+          PREV_TAG=$(git describe --tags --abbrev=0 --exclude beta 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            git log "$PREV_TAG..HEAD" --pretty=format:'- %s (%h)' > CHANGELOG.md
+          else
+            git log --pretty=format:'- %s (%h)' > CHANGELOG.md
+          fi
 
       - name: Upload assets to beta release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GH_REPO: yeqing-dist/OpenList
         run: |
           if ! gh release view beta; then
-            gh release create beta --prerelease --notes-file CHANGELOG.md
+            gh release create beta --prerelease --notes-file CHANGELOG.md --target main
           else
             gh release edit beta --prerelease --notes-file CHANGELOG.md
           fi
           gh release upload beta "CHANGELOG.md" --clobber
 
-      - name: Upload assets to github artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - name: Upload assets to Gitea artifact
+        uses: christopherHX/gitea-upload-artifact@v4
         with:
           name: beta changelog
           path: ${{ github.workspace }}/CHANGELOG.md
           compression-level: 0
+          retention-days: 3
           if-no-files-found: error # 'warn' or 'ignore' are also available, defaults to `warn`
 
   release:
@@ -120,7 +113,7 @@ jobs:
       - name: Setup web
         run: bash build.sh dev web
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
           FRONTEND_REPO: ${{ vars.FRONTEND_REPO }}
 
       - name: Build
@@ -130,7 +123,7 @@ jobs:
           flags: ${{ matrix.flags || '-ldflags=' }}
           static-link-for-musl: true
           musl-target-format: $os-$musl-$arch
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.GH_PKG_YEQING_DIST }}
           out-dir: build
           output: openlist-$target$ext
           musl-base-url: "https://github.com/OpenListTeam/musl-compilers/releases/latest/download/"
@@ -165,11 +158,12 @@ jobs:
         run: |
           bash build.sh zip ${{ matrix.hash }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 
       - name: Upload assets to beta release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GH_REPO: yeqing-dist/OpenList
         run: |
           for file in build/compress/*; do
             gh release upload beta "$file" --clobber
@@ -184,10 +178,11 @@ jobs:
           echo "Cleaned target: $CLEANED_TARGET"
           echo "cleaned_target=$CLEANED_TARGET" >> $GITHUB_ENV
 
-      - name: Upload assets to github artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - name: Upload assets to Gitea artifact
+        uses: christopherHX/gitea-upload-artifact@v4
         with:
           name: beta builds for ${{ env.cleaned_target }}
           path: ${{ github.workspace }}/build/compress/*
           compression-level: 0
+          retention-days: 3
           if-no-files-found: error # 'warn' or 'ignore' are also available, defaults to `warn`

@@ -1,0 +1,107 @@
+name: Release builds
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (for example v4.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Generate changelog
+        run: npx changeloggithub --output CHANGELOG.md || echo "" > CHANGELOG.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GITHUB_REPOSITORY: yeqing-dist/OpenList
+          GITHUB_API_URL: https://api.github.com
+          GITHUB_SERVER_URL: https://github.com
+          GITHUB_REF: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GH_REPO: yeqing-dist/OpenList
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TAG" --notes-file CHANGELOG.md
+          else
+            gh release create "$TAG" --title "$TAG" --notes-file CHANGELOG.md
+          fi
+
+  release:
+    needs:
+      - create-release
+    strategy:
+      matrix:
+        target-platform: [ '', 'android', 'freebsd', 'linux_musl', 'linux_musl_arm' ]
+    name: Release ${{ matrix.target-platform && format('{0} ', matrix.target-platform) || '' }}
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Free Disk Space (Ubuntu)
+        if: matrix.target-platform == ''
+        uses: jlumbroso/free-disk-space@36e9a5af4eddb91fc11aec4c6f6f79b3cc0cb523 # main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Setup Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version: '1.27.3'
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+          fetch-tags: true
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Install dependencies
+        if: matrix.target-platform == ''
+        run: |
+          sudo snap install zig --classic --beta
+          docker pull crazymax/xgo:latest
+          go install github.com/crazy-max/xgo@latest
+          sudo apt install upx
+
+      - name: Build
+        run: |
+          bash build.sh release ${{ matrix.target-platform }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          FRONTEND_REPO: ${{ vars.FRONTEND_REPO }}
+
+      - name: Upload assets
+        env:
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GH_REPO: yeqing-dist/OpenList
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes
+          for file in build/compress/*; do
+            gh release upload "$TAG" "$file" --clobber
+          done

@@ -10,11 +10,11 @@ on:
       package:
         description: 'The name of the package to clean up'
         required: true
-        default: 'openlist-git'
+        default: 'openlist'
       owner:
         description: 'The owner of the package (user or organization)'
         required: false
-        default: 'openlistteam'
+        default: 'yeqing-dist'
       older_than:
         description: 'Delete untagged images older than this many days'
         required: false
@@ -28,7 +28,7 @@ on:
         # Here we set it to 10 seconds
         default: '10000'
       token:
-        description: 'GitHub token with permissions to delete packages (leave empty to use default GITHUB_TOKEN)'
+        description: 'GitHub token with permissions to delete packages (leave empty to use GH_PKG_YEQING_DIST)'
         required: false
         default: ''
 
@@ -41,11 +41,11 @@ jobs:
         id: setup
         shell: bash
         run: |
-          PACKAGE="${{ github.event.inputs.package || 'openlist-git' }}"
+          PACKAGE="${{ github.event.inputs.package || 'openlist' }}"
           OLDER="${{ github.event.inputs.older_than || '-1' }}"
           TOLERANCE_VAL="${{ github.event.inputs.untagged_timestamp_tolerance || '10000' }}"
           TOKEN_INPUT="${{ github.event.inputs.token || '' }}"
-          OWNER="${{ github.event.inputs.owner || 'openlistteam' }}"
+          OWNER="${{ github.event.inputs.owner || 'yeqing-dist' }}"
 
           echo "package_name=$PACKAGE" >> "$GITHUB_OUTPUT"
           echo "older_than=$OLDER" >> "$GITHUB_OUTPUT"
@@ -53,14 +53,14 @@ jobs:
           echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
 
           if [[ -z "$TOKEN_INPUT" ]]; then
-            echo "::notice:: No token provided, using GITHUB_TOKEN instead."
-            echo "token=${{ secrets.GITHUB_TOKEN }}" >> "$GITHUB_OUTPUT"
+            echo "::notice:: No token provided, using GH_PKG_YEQING_DIST instead."
+            echo "token=${{ secrets.GH_PKG_YEQING_DIST }}" >> "$GITHUB_OUTPUT"
           else
             echo "::add-mask::$TOKEN_INPUT"
             echo "token=$TOKEN_INPUT" >> "$GITHUB_OUTPUT"
           fi
 
-          if [[ -z "$PACKAGE" || -z "$OWNER" || ( -z "$TOKEN_INPUT" && -z "${{ secrets.GITHUB_TOKEN }}" ) ]]; then
+          if [[ -z "$PACKAGE" || -z "$OWNER" || ( -z "$TOKEN_INPUT" && -z "${{ secrets.GH_PKG_YEQING_DIST }}" ) ]]; then
             echo "::error:: Missing required inputs (package, token, or owner context)."
             exit 1
           fi
