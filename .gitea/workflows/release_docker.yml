@@ -40,12 +40,13 @@ jobs:
     runs-on: docker
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 1
-          fetch-tags: true
-          ref: ${{ github.ref }}
-          token: ${{ secrets.GITEA_TOKEN }}
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          REF: ${{ github.event.inputs.manual_tag || github.ref_name }}
+        run: |
+          SERVER="${GITHUB_SERVER_URL#https://}"
+          git clone --depth 1 --branch "$REF" \
+            "https://x-access-token:${GITEA_TOKEN}@${SERVER}/${GITHUB_REPOSITORY}.git" .
 
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
