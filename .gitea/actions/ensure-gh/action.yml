@@ -1,0 +1,28 @@
+name: Ensure GitHub CLI
+description: Install the GitHub CLI when the runner image does not provide it.
+
+runs:
+  using: composite
+  steps:
+    - name: Install gh if missing
+      shell: bash
+      run: |
+        if command -v gh >/dev/null 2>&1; then
+          gh --version
+          exit 0
+        fi
+
+        GH_VERSION=2.105.0
+        ARCH=$(uname -m)
+        case "$ARCH" in
+          x86_64|amd64) GH_ARCH=amd64 ;;
+          aarch64|arm64) GH_ARCH=arm64 ;;
+          *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
+        esac
+
+        TMP_DIR=$(mktemp -d)
+        curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${GH_ARCH}.tar.gz" -o "$TMP_DIR/gh.tar.gz"
+        tar -xzf "$TMP_DIR/gh.tar.gz" -C "$TMP_DIR"
+        mkdir -p "$HOME/.local/bin"
+        install -m755 "$TMP_DIR/gh_${GH_VERSION}_linux_${GH_ARCH}/bin/gh" "$HOME/.local/bin/gh"
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"

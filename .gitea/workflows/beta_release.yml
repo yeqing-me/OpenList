@@ -13,12 +13,16 @@ permissions:
 jobs:
   changelog:
     name: Beta Release Changelog
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          token: ${{ secrets.GITEA_TOKEN }}
+
+      - name: Ensure GitHub CLI
+        uses: ./.gitea/actions/ensure-gh
 
       - name: changelog
         id: changelog
@@ -98,12 +102,16 @@ jobs:
             musl_static: "false"
 
     name: Beta Release
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          token: ${{ secrets.GITEA_TOKEN }}
+
+      - name: Ensure GitHub CLI
+        uses: ./.gitea/actions/ensure-gh
 
       - name: Setup Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7

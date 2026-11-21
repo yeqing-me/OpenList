@@ -17,22 +17,28 @@ permissions:
 jobs:
   create-release:
     name: Create GitHub release
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           ref: ${{ inputs.tag || github.ref }}
+          token: ${{ secrets.GITEA_TOKEN }}
+
+      - name: Ensure GitHub CLI
+        uses: ./.gitea/actions/ensure-gh
 
       - name: Generate changelog
-        run: npx changeloggithub --output CHANGELOG.md || echo "" > CHANGELOG.md
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
-          GITHUB_REPOSITORY: yeqing-dist/OpenList
-          GITHUB_API_URL: https://api.github.com
-          GITHUB_SERVER_URL: https://github.com
-          GITHUB_REF: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          PREV_TAG=$(git describe --tags --abbrev=0 --exclude "$TAG" "$TAG^" 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            git log "$PREV_TAG..$TAG" --pretty=format:'- %s (%h)' > CHANGELOG.md
+          else
+            git log "$TAG" --pretty=format:'- %s (%h)' > CHANGELOG.md
+          fi
 
       - name: Create release
         env:
@@ -53,7 +59,7 @@ jobs:
       matrix:
         target-platform: [ '', 'android', 'freebsd', 'linux_musl', 'linux_musl_arm' ]
     name: Release ${{ matrix.target-platform && format('{0} ', matrix.target-platform) || '' }}
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
 
       - name: Free Disk Space (Ubuntu)
@@ -79,6 +85,10 @@ jobs:
           fetch-depth: 1
           fetch-tags: true
           ref: ${{ inputs.tag || github.ref }}
+          token: ${{ secrets.GITEA_TOKEN }}
+
+      - name: Ensure GitHub CLI
+        uses: ./.gitea/actions/ensure-gh
 
       - name: Install dependencies
         if: matrix.target-platform == ''
