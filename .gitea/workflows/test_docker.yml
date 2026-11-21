@@ -1,4 +1,4 @@
-name: Beta Release (Docker)
+name: Dev Release (Docker)
 
 on:
   workflow_dispatch:
@@ -11,15 +11,62 @@ env:
   GHCR_ORG_NAME: ${{ vars.GHCR_ORG_NAME || 'yeqing-dist' }}
   IMAGE_NAME: openlist
   REGISTRY: ghcr.io
-  ARTIFACT_NAME: 'binaries_docker_release'
+  ARTIFACT_NAME: 'binaries_docker_dev'
   RELEASE_PLATFORMS: 'linux/amd64,linux/arm64,linux/arm/v7,linux/386,linux/arm/v6,linux/ppc64le,linux/riscv64,linux/loong64' ### Temporarily disable Docker builds for linux/s390x architectures for unknown reasons.
   IMAGE_PUSH: 'true'
-  IMAGE_TAGS_BETA: |
-    type=raw,value=beta
+  IMAGE_TAGS_DEV: |
+    type=raw,value=dev
 
 jobs:
+  cleanup_dev:
+    name: Clean previous dev images
+    needs: build_binary
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete previous dev image versions
+        env:
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          OWNER: yeqing-dist
+          PACKAGE: openlist
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/users/${OWNER}/packages/container/${PACKAGE}/versions"
+          IDS=$(mktemp)
+          PAGE=1
+          while :; do
+            BODY=$(mktemp)
+            CODE=$(curl -sS -o "$BODY" -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$API?per_page=100&page=$PAGE")
+            if [ "$CODE" = "404" ]; then
+              echo "Dev image package not found yet."
+              rm -f "$BODY"
+              break
+            fi
+            if [ "$CODE" != "200" ]; then
+              echo "Failed to list package versions: HTTP $CODE"
+              cat "$BODY"
+              rm -f "$BODY"
+              exit 1
+            fi
+            jq -r '.[] | select(((.metadata.container.tags // []) | map(select(. == "dev" or startswith("dev-"))) | length) > 0) | .id' "$BODY" >> "$IDS"
+            COUNT=$(jq 'length' "$BODY")
+            rm -f "$BODY"
+            [ "$COUNT" -lt 100 ] && break
+            PAGE=$((PAGE + 1))
+          done
+          while IFS= read -r ID; do
+            [ -z "$ID" ] && continue
+            echo "Deleting previous dev image version $ID"
+            curl -fsS -X DELETE \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$API/$ID"
+          done < "$IDS"
+
   build_binary:
-    name: Build Binaries for Docker Release (Beta)
+    name: Build Binaries for Docker Dev
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,11 +89,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 
-      - name: Build go binary (beta)
-        run: bash build.sh beta docker-multiplatform
+      - name: Build go binary (dev)
+        run: bash build.sh dev docker-multiplatform
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
-          FRONTEND_REPO: ${{ vars.FRONTEND_REPO }}
 
       - name: Upload artifacts
         uses: christopherHX/gitea-upload-artifact@v4
@@ -60,8 +106,10 @@ jobs:
             !build/musl-libs/**
 
   release_docker:
-    needs: build_binary
-    name: Release Docker image (Beta)
+    needs:
+      - build_binary
+      - cleanup_dev
+    name: Dev Docker image
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -115,7 +163,7 @@ jobs:
         with:
           images: |
             ${{ env.REGISTRY }}/${{ env.GHCR_ORG_NAME }}/${{ env.IMAGE_NAME }}
-          tags: ${{ env.IMAGE_TAGS_BETA }}
+          tags: ${{ env.IMAGE_TAGS_DEV }}
           flavor: |
             ${{ matrix.tag_favor }}
 

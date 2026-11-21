@@ -93,7 +93,6 @@ jobs:
           bash build.sh release ${{ matrix.target-platform }}
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
-          FRONTEND_REPO: ${{ vars.FRONTEND_REPO }}
 
       - name: Upload assets
         env:

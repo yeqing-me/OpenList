@@ -4,8 +4,8 @@ builtAt="$(date +'%F %T %z')"
 gitAuthor="The OpenList Projects Contributors <noreply@oplist.org>"
 gitCommit=$(git log --pretty=format:"%h" -1)
 
-# Set frontend repository, default to OpenListTeam/OpenList-Frontend
-frontendRepo="${FRONTEND_REPO:-OpenListTeam/OpenList-Frontend}"
+# Frontend releases are published to this fixed GitHub repository.
+frontendRepo="yeqing-dist/OpenList-Frontend"
 
 githubAuthArgs=""
 if [ -n "$GITHUB_TOKEN" ]; then
