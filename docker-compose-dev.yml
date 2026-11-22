@@ -3,6 +3,9 @@ services:
     restart: always
     build:
       context: .
+      dockerfile: Dockerfile.dev
+      additional_contexts:
+        frontend: ../OpenList-Frontend
     image: 'openlist-dev:latest'
     volumes:
       - './data:/opt/openlist/data'
