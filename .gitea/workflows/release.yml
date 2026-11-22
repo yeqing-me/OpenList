@@ -119,6 +119,7 @@ jobs:
           zig version
           docker pull crazymax/xgo:latest
           go install github.com/crazy-max/xgo@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
           sudo apt-get update
           sudo apt-get install -y upx
 
