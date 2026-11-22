@@ -1,4 +1,4 @@
-// Package task manage task, such as file upload, file copy between storages, offline download, etc.
+// Package task manages tasks, such as file upload or file copy between storages.
 package task
 
 import (

@@ -106,7 +106,6 @@ type Put interface {
 type PutURL interface {
 	// PutURL directly put a URL into the storage
 	// Applicable to index-based drivers like URL-Tree or drivers that support uploading files as URLs
-	// Called when using SimpleHttp for offline downloading, skipping creating a download task
 	PutURL(ctx context.Context, dstDir model.Obj, name, url string) error
 }
 
@@ -156,7 +155,6 @@ type PutResult interface {
 type PutURLResult interface {
 	// PutURL directly put a URL into the storage
 	// Applicable to index-based drivers like URL-Tree or drivers that support uploading files as URLs
-	// Called when using SimpleHttp for offline downloading, skipping creating a download task
 	PutURL(ctx context.Context, dstDir model.Obj, name, url string) (model.Obj, error)
 }
 

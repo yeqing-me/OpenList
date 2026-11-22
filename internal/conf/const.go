@@ -67,38 +67,6 @@ const (
 	IgnorePaths     = "ignore_paths"
 	MaxIndexDepth   = "max_index_depth"
 
-	// aria2
-	Aria2Uri    = "aria2_uri"
-	Aria2Secret = "aria2_secret"
-
-	// transmission
-	TransmissionUri      = "transmission_uri"
-	TransmissionSeedtime = "transmission_seedtime"
-
-	// 115
-	Pan115TempDir = "115_temp_dir"
-
-	// 123
-	Pan123TempDir = "123_temp_dir"
-
-	// 115_open
-	Pan115OpenTempDir = "115_open_temp_dir"
-
-	// pikpak
-	PikPakTempDir = "pikpak_temp_dir"
-
-	// thunder
-	ThunderTempDir = "thunder_temp_dir"
-
-	// thunderx
-	ThunderXTempDir = "thunderx_temp_dir"
-
-	// thunder_browser
-	ThunderBrowserTempDir = "thunder_browser_temp_dir"
-
-	// guangyapan
-	GuangYaPanTempDir = "guangyapan_temp_dir"
-
 	// single
 	Token         = "token"
 	IndexProgress = "index_progress"
@@ -137,14 +105,6 @@ const (
 	S3AccessKeyId     = "s3_access_key_id"
 	S3SecretAccessKey = "s3_secret_access_key"
 
-	// qbittorrent
-	QbittorrentUrl      = "qbittorrent_url"
-	QbittorrentSeedtime = "qbittorrent_seedtime"
-
-	// 123 open offline download
-	Pan123OpenOfflineDownloadCallbackUrl = "123_open_callback_url"
-	Pan123OpenTempDir                    = "123_open_temp_dir"
-
 	// ftp
 	FTPPublicHost            = "ftp_public_host"
 	FTPPasvPortMap           = "ftp_pasv_port_map"
@@ -155,17 +115,15 @@ const (
 	SFTPDisablePasswordLogin = "sftp_disable_password_login"
 
 	// traffic
-	TaskOfflineDownloadThreadsNum         = "offline_download_task_threads_num"
-	TaskOfflineDownloadTransferThreadsNum = "offline_download_transfer_task_threads_num"
-	TaskUploadThreadsNum                  = "upload_task_threads_num"
-	TaskCopyThreadsNum                    = "copy_task_threads_num"
-	TaskMoveThreadsNum                    = "move_task_threads_num"
-	TaskDecompressDownloadThreadsNum      = "decompress_download_task_threads_num"
-	TaskDecompressUploadThreadsNum        = "decompress_upload_task_threads_num"
-	StreamMaxClientDownloadSpeed          = "max_client_download_speed"
-	StreamMaxClientUploadSpeed            = "max_client_upload_speed"
-	StreamMaxServerDownloadSpeed          = "max_server_download_speed"
-	StreamMaxServerUploadSpeed            = "max_server_upload_speed"
+	TaskUploadThreadsNum             = "upload_task_threads_num"
+	TaskCopyThreadsNum               = "copy_task_threads_num"
+	TaskMoveThreadsNum               = "move_task_threads_num"
+	TaskDecompressDownloadThreadsNum = "decompress_download_task_threads_num"
+	TaskDecompressUploadThreadsNum   = "decompress_upload_task_threads_num"
+	StreamMaxClientDownloadSpeed     = "max_client_download_speed"
+	StreamMaxClientUploadSpeed       = "max_client_upload_speed"
+	StreamMaxServerDownloadSpeed     = "max_server_download_speed"
+	StreamMaxServerUploadSpeed       = "max_server_upload_speed"
 
 	// multipart upload (from main)
 	MultipartEnabled   = "multipart_enabled"

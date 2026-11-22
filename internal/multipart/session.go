@@ -221,8 +221,7 @@ func (m *Manager) StartGC() {
 
 func (m *Manager) ensureGC() {
 	m.gcOnce.Do(func() {
-		// sweep ring files orphaned by a previous run; bootstrap's CleanTempDir
-		// only runs when no transfer tasks are pending, so do not rely on it
+		// sweep ring files orphaned by a previous run
 		_ = os.RemoveAll(m.dir())
 		go func() {
 			ticker := time.NewTicker(gcInterval)

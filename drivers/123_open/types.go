@@ -204,18 +204,3 @@ type SHA1ReuseResp struct {
 		Reuse  bool  `json:"reuse"`
 	} `json:"data"`
 }
-
-type OfflineDownloadResp struct {
-	BaseResp
-	Data struct {
-		TaskID int `json:"taskID"`
-	} `json:"data"`
-}
-
-type OfflineDownloadProcessResp struct {
-	BaseResp
-	Data struct {
-		Process float64 `json:"process"`
-		Status  int     `json:"status"`
-	} `json:"data"`
-}

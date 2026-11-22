@@ -228,22 +228,6 @@ func (d *Pan115) Put(ctx context.Context, dstDir model.Obj, stream model.FileStr
 	return file, nil
 }
 
-func (d *Pan115) OfflineList(ctx context.Context) ([]*driver115.OfflineTask, error) {
-	resp, err := d.client.ListOfflineTask(0)
-	if err != nil {
-		return nil, err
-	}
-	return resp.Tasks, nil
-}
-
-func (d *Pan115) OfflineDownload(ctx context.Context, uris []string, dstDir model.Obj) ([]string, error) {
-	return d.client.AddOfflineTaskURIs(uris, dstDir.GetID(), driver115.WithAppVer(appVer))
-}
-
-func (d *Pan115) DeleteOfflineTasks(ctx context.Context, hashes []string, deleteFiles bool) error {
-	return d.client.DeleteOfflineTasks(hashes, deleteFiles)
-}
-
 func (d *Pan115) GetDetails(ctx context.Context) (*model.StorageDetails, error) {
 	info, err := d.client.GetInfo()
 	if err != nil {

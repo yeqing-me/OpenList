@@ -7,7 +7,6 @@ import (
 	"git.ovh.im/yeqing/OpenList/v4/cmd/flags"
 	_ "git.ovh.im/yeqing/OpenList/v4/drivers"
 	_ "git.ovh.im/yeqing/OpenList/v4/internal/archive"
-	_ "git.ovh.im/yeqing/OpenList/v4/internal/offline_download"
 	"github.com/spf13/cobra"
 )
 

@@ -9,7 +9,6 @@ import (
 	"git.ovh.im/yeqing/OpenList/v4/internal/task"
 
 	"git.ovh.im/yeqing/OpenList/v4/internal/fs"
-	"git.ovh.im/yeqing/OpenList/v4/internal/offline_download/tool"
 	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 	"git.ovh.im/yeqing/OpenList/v4/server/common"
 	"github.com/OpenListTeam/tache"
@@ -227,8 +226,6 @@ func SetupTaskRoute(g *gin.RouterGroup) {
 	taskRoute(g.Group("/upload"), fs.UploadTaskManager)
 	taskRoute(g.Group("/copy"), fs.CopyTaskManager)
 	taskRoute(g.Group("/move"), fs.MoveTaskManager)
-	taskRoute(g.Group("/offline_download"), tool.DownloadTaskManager)
-	taskRoute(g.Group("/offline_download_transfer"), tool.TransferTaskManager)
 	taskRoute(g.Group("/decompress"), fs.ArchiveDownloadTaskManager)
 	taskRoute(g.Group("/decompress_upload"), fs.ArchiveContentUploadTaskManager)
 }
