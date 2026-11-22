@@ -7,10 +7,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/db"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/internal/db"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
 )
 
 func newTestSharing(t *testing.T, maxAccessed int) *model.Sharing {

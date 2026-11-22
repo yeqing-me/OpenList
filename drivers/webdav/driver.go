@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/cron"
-	"github.com/OpenListTeam/OpenList/v4/pkg/gowebdav"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/cron"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/gowebdav"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 type WebDav struct {
@@ -133,7 +133,7 @@ func (d *WebDav) Get(ctx context.Context, _path string) (model.Obj, error) {
 	info, err := d.client.Stat(_path)
 	if err != nil && !gowebdav.IsErrNotFound(err) && !strings.HasSuffix(_path, "/") {
 		// As in RFC 4918 Section 5.2, retry failed slash-less collection PROPFINDs
-                // once with the canonical trailing-slash URL
+		// once with the canonical trailing-slash URL
 		info, err = d.client.Stat(_path + "/")
 	}
 	if err != nil {

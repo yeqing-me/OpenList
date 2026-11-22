@@ -3,8 +3,8 @@ package onedrive_sharelink
 import (
 	"net/http"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
 )
 
 type Addition struct {

@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils/random"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils/random"
 	"github.com/OpenListTeam/go-cache"
 	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/pkg/errors"

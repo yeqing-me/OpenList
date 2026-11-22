@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 )
 
 type Misskey struct {

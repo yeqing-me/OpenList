@@ -3,8 +3,8 @@ package openlist_share
 import (
 	"fmt"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 func (d *OpenListShare) request(api, method string, callback base.ReqCallback) ([]byte, int, error) {

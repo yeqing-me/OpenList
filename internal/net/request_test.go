@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/http_range"
 	"github.com/sirupsen/logrus"
 )
 

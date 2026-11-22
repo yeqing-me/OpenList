@@ -1,8 +1,8 @@
 package v4_1_9
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/db"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/internal/db"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 // EnableWebDavProxy updates Webdav driver storages to enable proxy

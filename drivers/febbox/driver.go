@@ -3,14 +3,14 @@ package febbox
 import (
 	"context"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/clientcredentials"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 )
 
 type FebBox struct {

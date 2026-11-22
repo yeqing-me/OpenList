@@ -3,7 +3,7 @@ package wps
 import (
 	"strconv"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 )
 
 type apiResult struct {

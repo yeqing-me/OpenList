@@ -6,10 +6,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/archive/tool"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
+	"git.ovh.im/yeqing/OpenList/v4/internal/archive/tool"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/stream"
 )
 
 type Zip struct {

@@ -12,7 +12,7 @@ import (
 	"io"
 	"iter"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
 	log "github.com/sirupsen/logrus"
 )
 

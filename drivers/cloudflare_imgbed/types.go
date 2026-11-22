@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 )
 
 const listPageSize = 1000

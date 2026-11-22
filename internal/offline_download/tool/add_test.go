@@ -3,16 +3,16 @@ package tool
 import (
 	"testing"
 
-	_115 "github.com/OpenListTeam/OpenList/v4/drivers/115"
-	_115_open "github.com/OpenListTeam/OpenList/v4/drivers/115_open"
-	_123 "github.com/OpenListTeam/OpenList/v4/drivers/123"
-	_123_open "github.com/OpenListTeam/OpenList/v4/drivers/123_open"
-	"github.com/OpenListTeam/OpenList/v4/drivers/guangyapan"
-	"github.com/OpenListTeam/OpenList/v4/drivers/pikpak"
-	"github.com/OpenListTeam/OpenList/v4/drivers/thunder"
-	"github.com/OpenListTeam/OpenList/v4/drivers/thunder_browser"
-	"github.com/OpenListTeam/OpenList/v4/drivers/thunderx"
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
+	_115 "git.ovh.im/yeqing/OpenList/v4/drivers/115"
+	_115_open "git.ovh.im/yeqing/OpenList/v4/drivers/115_open"
+	_123 "git.ovh.im/yeqing/OpenList/v4/drivers/123"
+	_123_open "git.ovh.im/yeqing/OpenList/v4/drivers/123_open"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/guangyapan"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/pikpak"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/thunder"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/thunder_browser"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/thunderx"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
 )
 
 func TestIsEd2kCapableTool(t *testing.T) {

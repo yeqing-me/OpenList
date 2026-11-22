@@ -5,9 +5,9 @@ import (
 	"log"
 	"os"
 
-	"github.com/OpenListTeam/OpenList/v4/cmd/flags"
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/cmd/flags"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 	"github.com/natefinch/lumberjack"
 	"github.com/sirupsen/logrus"
 )

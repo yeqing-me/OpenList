@@ -4,8 +4,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/stream"
 )
 
 type UpdateProgress = model.UpdateProgress

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
 	"golang.org/x/net/publicsuffix"
 )
 

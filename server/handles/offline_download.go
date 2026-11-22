@@ -3,13 +3,13 @@ package handles
 import (
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/offline_download/tool"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/task"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/offline_download/tool"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/internal/task"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
 	"github.com/gin-gonic/gin"
 	"github.com/pkg/errors"
 )

@@ -4,9 +4,9 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 // ExpertAddition 高级设置

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
 	"github.com/go-resty/resty/v2"
 	log "github.com/sirupsen/logrus"
 )

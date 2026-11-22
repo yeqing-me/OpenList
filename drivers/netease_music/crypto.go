@@ -13,8 +13,8 @@ import (
 	"math/big"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils/random"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils/random"
 )
 
 var (

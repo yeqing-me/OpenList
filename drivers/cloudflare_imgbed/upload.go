@@ -16,13 +16,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/errgroup"
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/stream"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/errgroup"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/http_range"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 	"github.com/avast/retry-go"
 	"github.com/go-resty/resty/v2"
 	log "github.com/sirupsen/logrus"
@@ -155,9 +155,7 @@ func (d *CFImgBed) chunkedUpload(ctx context.Context, dstDir model.Obj, file mod
 	fileMime := file.GetMimetype()
 	fileName := file.GetName()
 
-	var chunkSizeMap = map[string]int64{
-
-	}
+	var chunkSizeMap = map[string]int64{}
 	chunkSize := chunkSizeMap[channelType]
 	if chunkSize == 0 {
 		chunkSize = 5 * 1024 * 1024

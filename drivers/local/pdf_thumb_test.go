@@ -3,7 +3,7 @@ package local
 import (
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
 )
 
 func TestSupportsThumbnail(t *testing.T) {

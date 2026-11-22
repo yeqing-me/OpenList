@@ -11,11 +11,11 @@ import (
 	"os"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/setting"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/public"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/setting"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/public"
 	"github.com/gin-gonic/gin"
 )
 

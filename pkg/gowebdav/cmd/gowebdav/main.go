@@ -13,7 +13,7 @@ import (
 	"runtime"
 	"strings"
 
-	d "github.com/OpenListTeam/OpenList/v4/pkg/gowebdav"
+	d "git.ovh.im/yeqing/OpenList/v4/pkg/gowebdav"
 )
 
 func main() {

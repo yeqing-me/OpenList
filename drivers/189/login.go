@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 	log "github.com/sirupsen/logrus"
 )
 

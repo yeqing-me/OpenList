@@ -5,7 +5,7 @@ import (
 	"path"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/singleflight"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/singleflight"
 	"github.com/pkg/sftp"
 	log "github.com/sirupsen/logrus"
 	"golang.org/x/crypto/ssh"

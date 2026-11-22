@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
 	"github.com/go-resty/resty/v2"
 )
 

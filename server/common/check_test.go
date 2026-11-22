@@ -3,7 +3,7 @@ package common
 import (
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 )
 
 func TestCoversPath(t *testing.T) {

@@ -5,14 +5,14 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/bootstrap/data"
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/sign"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils/random"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
-	"github.com/OpenListTeam/OpenList/v4/server/static"
+	"git.ovh.im/yeqing/OpenList/v4/internal/bootstrap/data"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/internal/sign"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils/random"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/server/static"
 	"github.com/gin-gonic/gin"
 )
 

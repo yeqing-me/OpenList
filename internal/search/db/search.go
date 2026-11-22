@@ -3,9 +3,9 @@ package db
 import (
 	"context"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/db"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/search/searcher"
+	"git.ovh.im/yeqing/OpenList/v4/internal/db"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/search/searcher"
 )
 
 type DB struct{}

@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/net"
-	"github.com/OpenListTeam/OpenList/v4/internal/offline_download/tool"
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/net"
+	"git.ovh.im/yeqing/OpenList/v4/internal/offline_download/tool"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/http_range"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 type SimpleHttp struct {

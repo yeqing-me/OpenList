@@ -1,6 +1,6 @@
 package main
 
-import "github.com/OpenListTeam/OpenList/v4/cmd"
+import "git.ovh.im/yeqing/OpenList/v4/cmd"
 
 func main() {
 	cmd.Execute()

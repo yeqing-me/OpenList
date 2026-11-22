@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/thunder_browser"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/pkg/singleflight"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/thunder_browser"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/singleflight"
 	"github.com/OpenListTeam/go-cache"
 )
 

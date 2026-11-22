@@ -1,8 +1,8 @@
 package server
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
 )
 
 func tryLdapLoginAndRegister(user, pass string) (*model.User, error) {

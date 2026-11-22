@@ -7,7 +7,7 @@ import (
 	"golang.org/x/time/rate"
 )
 
-// See issue https://github.com/OpenListTeam/OpenList/issues/724
+// See issue https://git.ovh.im/yeqing/OpenList/issues/724
 // Seems there is no limit per user.
 
 type limiterType int

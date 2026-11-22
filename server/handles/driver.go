@@ -3,8 +3,8 @@ package handles
 import (
 	"fmt"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
 	"github.com/gin-gonic/gin"
 )
 

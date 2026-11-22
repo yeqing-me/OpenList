@@ -1,8 +1,8 @@
 package bootstrap
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/offline_download/tool"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/internal/offline_download/tool"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 func InitOfflineDownloadTools() {

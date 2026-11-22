@@ -3,11 +3,11 @@ package data
 import (
 	"context"
 
-	"github.com/OpenListTeam/OpenList/v4/cmd/flags"
-	"github.com/OpenListTeam/OpenList/v4/internal/db"
-	"github.com/OpenListTeam/OpenList/v4/internal/message"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/cmd/flags"
+	"git.ovh.im/yeqing/OpenList/v4/internal/db"
+	"git.ovh.im/yeqing/OpenList/v4/internal/message"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
 	log "github.com/sirupsen/logrus"
 )
 

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	internalNet "github.com/OpenListTeam/OpenList/v4/internal/net"
+	internalNet "git.ovh.im/yeqing/OpenList/v4/internal/net"
 )
 
 func TestNoRedirectClientUsesSharedSettings(t *testing.T) {

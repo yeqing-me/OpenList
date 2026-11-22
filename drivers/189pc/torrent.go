@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/torrent"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/torrent"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 // ComputeSliceMD5sFromReader 从 reader 中计算每个分片的 MD5。

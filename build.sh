@@ -30,11 +30,11 @@ echo "frontend version: $webVersion"
 
 ldflags="\
 -w -s \
--X 'github.com/OpenListTeam/OpenList/v4/internal/conf.BuiltAt=$builtAt' \
--X 'github.com/OpenListTeam/OpenList/v4/internal/conf.GitAuthor=$gitAuthor' \
--X 'github.com/OpenListTeam/OpenList/v4/internal/conf.GitCommit=$gitCommit' \
--X 'github.com/OpenListTeam/OpenList/v4/internal/conf.Version=$version' \
--X 'github.com/OpenListTeam/OpenList/v4/internal/conf.WebVersion=$webVersion' \
+-X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.BuiltAt=$builtAt' \
+-X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.GitAuthor=$gitAuthor' \
+-X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.GitCommit=$gitCommit' \
+-X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.Version=$version' \
+-X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.WebVersion=$webVersion' \
 "
 
 # Keep sqlite driver tag selection centralized to avoid target drift.

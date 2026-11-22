@@ -3,8 +3,8 @@ package mopan
 import (
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 	"github.com/foxxorcat/mopan-sdk-go"
 )
 

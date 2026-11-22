@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
 	"github.com/OpenListTeam/gofakes3"
 	"github.com/OpenListTeam/gofakes3/s3mem"
 )

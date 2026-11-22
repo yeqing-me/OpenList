@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 // MountPoint 表示一个仓库挂载点

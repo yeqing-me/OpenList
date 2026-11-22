@@ -4,8 +4,8 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/pkg/torrent"
+	"git.ovh.im/yeqing/OpenList/v4/internal/errs"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/torrent"
 )
 
 // casSliceDigest returns the final slice MD5 digest used by Cloud189 dedup.

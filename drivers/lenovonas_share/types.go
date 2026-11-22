@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 
-	_ "github.com/OpenListTeam/OpenList/v4/internal/model"
+	_ "git.ovh.im/yeqing/OpenList/v4/internal/model"
 )
 
 func (f *File) UnmarshalJSON(data []byte) error {

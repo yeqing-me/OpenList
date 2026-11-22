@@ -8,7 +8,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 	"golang.org/x/sys/unix"
 )
 

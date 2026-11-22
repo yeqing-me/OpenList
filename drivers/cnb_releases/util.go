@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
 	log "github.com/sirupsen/logrus"
 )
 

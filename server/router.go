@@ -1,17 +1,17 @@
 package server
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/cmd/flags"
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/message"
-	multipartPkg "github.com/OpenListTeam/OpenList/v4/internal/multipart"
-	"github.com/OpenListTeam/OpenList/v4/internal/sign"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
-	"github.com/OpenListTeam/OpenList/v4/server/handles"
-	"github.com/OpenListTeam/OpenList/v4/server/middlewares"
-	"github.com/OpenListTeam/OpenList/v4/server/static"
+	"git.ovh.im/yeqing/OpenList/v4/cmd/flags"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/message"
+	multipartPkg "git.ovh.im/yeqing/OpenList/v4/internal/multipart"
+	"git.ovh.im/yeqing/OpenList/v4/internal/sign"
+	"git.ovh.im/yeqing/OpenList/v4/internal/stream"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/server/handles"
+	"git.ovh.im/yeqing/OpenList/v4/server/middlewares"
+	"git.ovh.im/yeqing/OpenList/v4/server/static"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )

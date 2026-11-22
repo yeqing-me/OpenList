@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
 	"github.com/OpenListTeam/go-cache"
 )
 

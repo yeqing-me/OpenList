@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 type Client interface {

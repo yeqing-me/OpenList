@@ -1,8 +1,8 @@
 package aria2
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/pkg/aria2/rpc"
-	"github.com/OpenListTeam/OpenList/v4/pkg/generic_sync"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/aria2/rpc"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/generic_sync"
 )
 
 const (

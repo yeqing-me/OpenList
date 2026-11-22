@@ -62,7 +62,7 @@ Commit messages should be well formatted, and to make that "standardized".
 
 Submit your pull request. For PR titles, follow [Conventional Commits](https://www.conventionalcommits.org).
 
-<https://github.com/OpenListTeam/OpenList/issues/376>
+<https://git.ovh.im/yeqing/OpenList/issues/376>
 
 It's suggested to sign your commits. See: [How to sign commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
 

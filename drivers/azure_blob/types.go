@@ -1,6 +1,6 @@
 package azure_blob
 
-import "github.com/OpenListTeam/OpenList/v4/internal/driver"
+import "git.ovh.im/yeqing/OpenList/v4/internal/driver"
 
 // progressTracker is used to track upload progress
 type progressTracker struct {

@@ -3,7 +3,7 @@ package hybrid_cache
 import (
 	"io"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/buffer"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/buffer"
 )
 
 type BackingStore interface {

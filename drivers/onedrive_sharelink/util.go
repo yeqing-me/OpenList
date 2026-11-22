@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	internalNet "github.com/OpenListTeam/OpenList/v4/internal/net"
+	"git.ovh.im/yeqing/OpenList/v4/drivers/base"
+	internalNet "git.ovh.im/yeqing/OpenList/v4/internal/net"
 	log "github.com/sirupsen/logrus"
 	"golang.org/x/net/html"
 )

@@ -3,7 +3,7 @@ package cache
 import (
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/cron"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/cron"
 	log "github.com/sirupsen/logrus"
 )
 

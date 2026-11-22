@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/torrent"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/torrent"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
 	"github.com/gin-gonic/gin"
 )
 

@@ -3,7 +3,7 @@ package odrvcookie
 import (
 	"net/http"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/cookie"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/cookie"
 )
 
 //type SpCookie struct {

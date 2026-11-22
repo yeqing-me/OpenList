@@ -5,9 +5,9 @@ import (
 	"path"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
-	"github.com/OpenListTeam/OpenList/v4/server/s3"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/server/s3"
 	"github.com/gin-gonic/gin"
 )
 

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
 )
 
 func generatedTestDir(dir string, dep, filecount int) {

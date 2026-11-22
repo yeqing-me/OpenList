@@ -1,4 +1,4 @@
-module github.com/OpenListTeam/OpenList/v4
+module git.ovh.im/yeqing/OpenList/v4
 
 go 1.26.4
 

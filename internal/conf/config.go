@@ -3,7 +3,7 @@ package conf
 import (
 	"path/filepath"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils/random"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils/random"
 )
 
 type Database struct {

@@ -11,8 +11,8 @@ import (
 	"testing/iotest"
 	"testing/synctest"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/http_range"
 	"github.com/stretchr/testify/require"
 )
 

@@ -10,7 +10,7 @@ import (
 	"io"
 	"strings"
 
-	hash_extend "github.com/OpenListTeam/OpenList/v4/pkg/utils/hash"
+	hash_extend "git.ovh.im/yeqing/OpenList/v4/pkg/utils/hash"
 )
 
 // HashWriter 同时计算文件的 MD5、分片 MD5 和 SHA-1 piece hash

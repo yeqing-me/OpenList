@@ -16,8 +16,8 @@ D@' 3z K!7 - The King Of Cracking
 */
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"git.ovh.im/yeqing/OpenList/v4/internal/driver"
+	"git.ovh.im/yeqing/OpenList/v4/internal/op"
 	"github.com/henrybear327/Proton-API-Bridge/common"
 )
 

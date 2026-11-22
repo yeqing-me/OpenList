@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
 )
 
 func TestHidePrivacy(t *testing.T) {

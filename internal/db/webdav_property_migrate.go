@@ -3,7 +3,7 @@ package db
 import (
 	"database/sql"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"git.ovh.im/yeqing/OpenList/v4/internal/model"
 	"gorm.io/gorm"
 )
 

@@ -5,10 +5,10 @@ import (
 	_ "net/http/pprof"
 	"runtime"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/sign"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
-	"github.com/OpenListTeam/OpenList/v4/server/middlewares"
+	"git.ovh.im/yeqing/OpenList/v4/internal/conf"
+	"git.ovh.im/yeqing/OpenList/v4/internal/sign"
+	"git.ovh.im/yeqing/OpenList/v4/server/common"
+	"git.ovh.im/yeqing/OpenList/v4/server/middlewares"
 	"github.com/gin-gonic/gin"
 )
 

@@ -3,7 +3,7 @@ package middlewares
 import (
 	"io"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
+	"git.ovh.im/yeqing/OpenList/v4/internal/stream"
 	"github.com/gin-gonic/gin"
 )
 

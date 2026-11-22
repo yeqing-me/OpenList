@@ -73,11 +73,11 @@ jobs:
           github-token: ${{ secrets.GH_PKG_YEQING_DIST }}
           out-dir: build
           x-flags: |
-            github.com/OpenListTeam/OpenList/v4/internal/conf.BuiltAt=$built_at
-            github.com/OpenListTeam/OpenList/v4/internal/conf.GitAuthor=The OpenList Projects Contributors <noreply@oplist.org>
-            github.com/OpenListTeam/OpenList/v4/internal/conf.GitCommit=$git_commit
-            github.com/OpenListTeam/OpenList/v4/internal/conf.Version=$tag
-            github.com/OpenListTeam/OpenList/v4/internal/conf.WebVersion=rolling
+            git.ovh.im/yeqing/OpenList/v4/internal/conf.BuiltAt=$built_at
+            git.ovh.im/yeqing/OpenList/v4/internal/conf.GitAuthor=The OpenList Projects Contributors <noreply@oplist.org>
+            git.ovh.im/yeqing/OpenList/v4/internal/conf.GitCommit=$git_commit
+            git.ovh.im/yeqing/OpenList/v4/internal/conf.Version=$tag
+            git.ovh.im/yeqing/OpenList/v4/internal/conf.WebVersion=rolling
           output: openlist$ext
 
       - name: Verify musl binary is static

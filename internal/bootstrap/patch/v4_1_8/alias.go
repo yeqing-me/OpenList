@@ -1,8 +1,8 @@
 package v4_1_8
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/db"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"git.ovh.im/yeqing/OpenList/v4/internal/db"
+	"git.ovh.im/yeqing/OpenList/v4/pkg/utils"
 )
 
 // FixAliasConfig upgrade the old version of the Addition of the Alias driver
