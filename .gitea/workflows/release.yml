@@ -72,24 +72,9 @@ jobs:
   release:
     needs:
       - create-release
-    strategy:
-      matrix:
-        target-platform: [ '', 'android', 'freebsd', 'linux_musl', 'linux_musl_arm' ]
-    name: Release ${{ matrix.target-platform && format('{0} ', matrix.target-platform) || '' }}
+    name: Release
     runs-on: docker
     steps:
-
-      - name: Free Disk Space (Ubuntu)
-        if: matrix.target-platform == ''
-        uses: jlumbroso/free-disk-space@36e9a5af4eddb91fc11aec4c6f6f79b3cc0cb523 # main
-        with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: true
 
       - name: Setup Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
@@ -108,24 +93,12 @@ jobs:
         uses: ./.gitea/actions/ensure-gh
 
       - name: Install dependencies
-        if: matrix.target-platform == ''
         run: |
-          ZIG_VERSION=0.17.1
-          curl -fsSL --retry 3 -o /tmp/zig.tar.xz \
-            "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz"
-          tar -xJf /tmp/zig.tar.xz -C /tmp
-          sudo mv "/tmp/zig-x86_64-linux-${ZIG_VERSION}" /opt/zig
-          sudo ln -sf /opt/zig/zig /usr/local/bin/zig
-          zig version
-          docker pull crazymax/xgo:latest
-          go install github.com/crazy-max/xgo@latest
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
           sudo apt-get update
-          sudo apt-get install -y upx
+          sudo apt-get install -y zip
 
       - name: Build
-        run: |
-          bash build.sh release ${{ matrix.target-platform }}
+        run: bash build.sh release
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 

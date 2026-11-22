@@ -32,13 +32,10 @@ jobs:
     strategy:
       matrix:
         target:
-          - darwin-amd64
-          - darwin-arm64
+          - linux-amd64
+          - linux-arm64
           - windows-amd64
-          - linux-arm64-musl
-          - linux-amd64-musl
           - windows-arm64
-          - android-arm64
     name: Build ${{ matrix.target }}
     runs-on: docker
     steps:
@@ -64,31 +61,24 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 
       - name: Build
-        uses: OpenListTeam/cgo-actions@d760a8ec1a6be1f8ec181229e11cb2671797f9e0 # v1.3.0
-        with:
-          targets: ${{ matrix.target }}
-          flags: ${{ contains(matrix.target, '-musl') && '-ldflags=-linkmode external -extldflags ''-static -fpic''' || '-ldflags=' }}
-          static-link-for-musl: true
-          musl-target-format: $os-$musl-$arch
-          github-token: ${{ secrets.GH_PKG_YEQING_DIST }}
-          out-dir: build
-          x-flags: |
-            git.ovh.im/yeqing/OpenList/v4/internal/conf.BuiltAt=$built_at
-            git.ovh.im/yeqing/OpenList/v4/internal/conf.GitAuthor=The OpenList Projects Contributors <noreply@oplist.org>
-            git.ovh.im/yeqing/OpenList/v4/internal/conf.GitCommit=$git_commit
-            git.ovh.im/yeqing/OpenList/v4/internal/conf.Version=$tag
-            git.ovh.im/yeqing/OpenList/v4/internal/conf.WebVersion=rolling
-          output: openlist$ext
-
-      - name: Verify musl binary is static
-        if: contains(matrix.target, '-musl')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
         run: |
-          set -e
-          if readelf -l build/openlist | grep -q "Requesting program interpreter"; then
-            echo "Dynamic binary detected: build/openlist"
-            readelf -l build/openlist | grep "Requesting program interpreter" || true
-            exit 1
-          fi
+          built_at="$(date +'%F %T %z')"
+          git_commit="$(git rev-parse --short HEAD)"
+          tag="$(git describe --tags --abbrev=0 2>/dev/null || echo rolling)"
+          target="${{ matrix.target }}"
+          GOOS="${target%%-*}"
+          GOARCH="${target##*-}"
+          ext=""
+          if [ "$GOOS" = "windows" ]; then ext=".exe"; fi
+          GOOS="$GOOS" GOARCH="$GOARCH" CGO_ENABLED=0 \
+            go build -tags jsoniter -o "build/openlist${ext}" \
+            -ldflags="-X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.BuiltAt=${built_at}' \
+              -X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.GitAuthor=The OpenList Projects Contributors <noreply@oplist.org>' \
+              -X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.GitCommit=${git_commit}' \
+              -X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.Version=${tag}' \
+              -X 'git.ovh.im/yeqing/OpenList/v4/internal/conf.WebVersion=rolling'" .
 
       - name: Upload artifact
         uses: christopherHX/gitea-upload-artifact@v4
