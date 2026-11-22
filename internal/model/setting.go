@@ -8,8 +8,8 @@ const (
 	GLOBAL
 	_
 	INDEX
-	SSO
-	LDAP
+	_
+	_
 	S3
 	FTP
 	TRAFFIC

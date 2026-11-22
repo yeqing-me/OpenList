@@ -71,35 +71,6 @@ const (
 	Token         = "token"
 	IndexProgress = "index_progress"
 
-	// SSO
-	SSOClientId          = "sso_client_id"
-	SSOClientSecret      = "sso_client_secret"
-	SSOLoginEnabled      = "sso_login_enabled"
-	SSOLoginPlatform     = "sso_login_platform"
-	SSOOIDCUsernameKey   = "sso_oidc_username_key"
-	SSOOrganizationName  = "sso_organization_name"
-	SSOApplicationName   = "sso_application_name"
-	SSOEndpointName      = "sso_endpoint_name"
-	SSOJwtPublicKey      = "sso_jwt_public_key"
-	SSOExtraScopes       = "sso_extra_scopes"
-	SSOAutoRegister      = "sso_auto_register"
-	SSODefaultDir        = "sso_default_dir"
-	SSODefaultPermission = "sso_default_permission"
-	SSOCompatibilityMode = "sso_compatibility_mode"
-	SSOPostMessageOrigin = "sso_postmessage_origin"
-
-	// ldap
-	LdapLoginEnabled      = "ldap_login_enabled"
-	LdapServer            = "ldap_server"
-	LdapSkipTlsVerify     = "ldap_skip_tls_verify"
-	LdapManagerDN         = "ldap_manager_dn"
-	LdapManagerPassword   = "ldap_manager_password"
-	LdapUserSearchBase    = "ldap_user_search_base"
-	LdapUserSearchFilter  = "ldap_user_search_filter"
-	LdapDefaultPermission = "ldap_default_permission"
-	LdapDefaultDir        = "ldap_default_dir"
-	LdapLoginTips         = "ldap_login_tips"
-
 	// s3
 	S3Buckets         = "s3_buckets"
 	S3AccessKeyId     = "s3_access_key_id"

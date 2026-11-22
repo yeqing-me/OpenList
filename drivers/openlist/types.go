@@ -79,7 +79,6 @@ type MeResp struct {
 	Role       int    `json:"role"`
 	Disabled   bool   `json:"disabled"`
 	Permission int    `json:"permission"`
-	SsoId      string `json:"sso_id"`
 	Otp        bool   `json:"otp"`
 }
 
