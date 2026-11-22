@@ -110,10 +110,17 @@ jobs:
       - name: Install dependencies
         if: matrix.target-platform == ''
         run: |
-          sudo snap install zig --classic --beta
+          ZIG_VERSION=0.17.1
+          curl -fsSL --retry 3 -o /tmp/zig.tar.xz \
+            "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz"
+          tar -xJf /tmp/zig.tar.xz -C /tmp
+          sudo mv "/tmp/zig-x86_64-linux-${ZIG_VERSION}" /opt/zig
+          sudo ln -sf /opt/zig/zig /usr/local/bin/zig
+          zig version
           docker pull crazymax/xgo:latest
           go install github.com/crazy-max/xgo@latest
-          sudo apt install upx
+          sudo apt-get update
+          sudo apt-get install -y upx
 
       - name: Build
         run: |
