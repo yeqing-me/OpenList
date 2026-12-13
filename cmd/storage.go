@@ -8,9 +8,9 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/bootstrap"
-	"github.com/OpenListTeam/OpenList/v4/internal/db"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/bootstrap"
+	"github.com/yeqing-me/OpenList/v4/internal/db"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"

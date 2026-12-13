@@ -9,9 +9,9 @@ import (
 	"path"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/aws/credentials"
 	"github.com/aws/aws-sdk-go/aws/request"

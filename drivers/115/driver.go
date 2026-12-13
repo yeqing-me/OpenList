@@ -5,11 +5,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	streamPkg "github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	streamPkg "github.com/yeqing-me/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/pkg/http_range"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	driver115 "github.com/SheltonZhu/115driver/pkg/driver"
 	"github.com/pkg/errors"
 	"golang.org/x/time/rate"
@@ -226,22 +226,6 @@ func (d *Pan115) Put(ctx context.Context, dstDir model.Obj, stream model.FileStr
 		return nil, nil
 	}
 	return file, nil
-}
-
-func (d *Pan115) OfflineList(ctx context.Context) ([]*driver115.OfflineTask, error) {
-	resp, err := d.client.ListOfflineTask(0)
-	if err != nil {
-		return nil, err
-	}
-	return resp.Tasks, nil
-}
-
-func (d *Pan115) OfflineDownload(ctx context.Context, uris []string, dstDir model.Obj) ([]string, error) {
-	return d.client.AddOfflineTaskURIs(uris, dstDir.GetID(), driver115.WithAppVer(appVer))
-}
-
-func (d *Pan115) DeleteOfflineTasks(ctx context.Context, hashes []string, deleteFiles bool) error {
-	return d.client.DeleteOfflineTasks(hashes, deleteFiles)
 }
 
 func (d *Pan115) GetDetails(ctx context.Context) (*model.StorageDetails, error) {

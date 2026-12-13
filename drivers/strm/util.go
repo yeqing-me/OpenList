@@ -6,12 +6,12 @@ import (
 	stdpath "path"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/fs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/sign"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
+	"github.com/yeqing-me/OpenList/v4/internal/fs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/sign"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/server/common"
 )
 
 func (d *Strm) listRoot() []model.Obj {

@@ -3,7 +3,7 @@ package setting
 import (
 	"strconv"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
 )
 
 func GetStr(key string, defaultValue ...string) string {

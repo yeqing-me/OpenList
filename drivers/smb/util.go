@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/singleflight"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/pkg/singleflight"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 
 	"github.com/cloudsoda/go-smb2"
 )

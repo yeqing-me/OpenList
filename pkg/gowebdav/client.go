@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
 // Client defines our structure

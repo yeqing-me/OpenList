@@ -5,10 +5,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/archive/tool"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/internal/archive/tool"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/stream"
 )
 
 type SevenZip struct{}

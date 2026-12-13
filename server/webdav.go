@@ -6,15 +6,15 @@ import (
 	"path"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/setting"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
-	"github.com/OpenListTeam/OpenList/v4/server/middlewares"
-	"github.com/OpenListTeam/OpenList/v4/server/webdav"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/setting"
+	"github.com/yeqing-me/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/server/common"
+	"github.com/yeqing-me/OpenList/v4/server/middlewares"
+	"github.com/yeqing-me/OpenList/v4/server/webdav"
 	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 )
@@ -175,11 +175,6 @@ func tryLogin(username, password string) (*model.User, error) {
 	user, err := op.GetUserByName(username)
 	if err == nil {
 		err = user.ValidateRawPassword(password)
-		if err != nil && setting.GetBool(conf.LdapLoginEnabled) && user.AllowLdap {
-			err = common.HandleLdapLogin(username, password)
-		}
-	} else if canLdapAutoRegister(err) && setting.GetBool(conf.LdapLoginEnabled) && model.CanWebdavRead(int32(setting.GetInt(conf.LdapDefaultPermission, 0))) {
-		user, err = tryLdapLoginAndRegister(username, password)
 	}
 	return user, err
 }

@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils/random"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils/random"
 	"github.com/OpenListTeam/go-cache"
 	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/pkg/errors"
@@ -51,7 +51,7 @@ type User struct {
 	// Determine permissions by bit
 	//   0:  can see hidden files
 	//   1:  can access without password
-	//   2:  can add offline download tasks
+	//   2:  reserved
 	//   3:  can mkdir and upload
 	//   4:  can rename
 	//   5:  can move
@@ -67,9 +67,7 @@ type User struct {
 	//   15: can customize share id
 	Permission int32  `json:"permission"`
 	OtpSecret  string `json:"-"`
-	SsoID      string `json:"sso_id"` // unique by sso platform
 	Authn      string `gorm:"type:text" json:"-"`
-	AllowLdap  bool   `json:"allow_ldap" gorm:"default:true"`
 }
 
 func (u *User) IsGuest() bool {
@@ -115,14 +113,6 @@ func CanAccessWithoutPassword(permission int32) bool {
 
 func (u *User) CanAccessWithoutPassword() bool {
 	return CanAccessWithoutPassword(u.Permission)
-}
-
-func CanAddOfflineDownloadTasks(permission int32) bool {
-	return (permission>>2)&1 == 1
-}
-
-func (u *User) CanAddOfflineDownloadTasks() bool {
-	return CanAddOfflineDownloadTasks(u.Permission)
 }
 
 func CanWriteContent(permission int32) bool {

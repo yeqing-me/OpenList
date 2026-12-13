@@ -5,15 +5,15 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/setting"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	"github.com/OpenListTeam/OpenList/v4/server/common"
-	"github.com/OpenListTeam/OpenList/v4/server/ftp"
-	"github.com/OpenListTeam/OpenList/v4/server/sftp"
+	"github.com/yeqing-me/OpenList/v4/drivers/base"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/setting"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/server/common"
+	"github.com/yeqing-me/OpenList/v4/server/ftp"
+	"github.com/yeqing-me/OpenList/v4/server/sftp"
 	"github.com/OpenListTeam/sftpd-openlist"
 	"github.com/pkg/errors"
 	"golang.org/x/crypto/ssh"
@@ -104,11 +104,6 @@ func (d *SftpDriver) PasswordAuth(conn ssh.ConnMetadata, password []byte) (*ssh.
 	userObj, err := op.GetUserByName(conn.User())
 	if err == nil {
 		err = userObj.ValidateRawPassword(pass)
-		if err != nil && setting.GetBool(conf.LdapLoginEnabled) && userObj.AllowLdap {
-			err = common.HandleLdapLogin(conn.User(), pass)
-		}
-	} else if canLdapAutoRegister(err) && setting.GetBool(conf.LdapLoginEnabled) && model.CanFTPAccess(int32(setting.GetInt(conf.LdapDefaultPermission, 0))) {
-		userObj, err = tryLdapLoginAndRegister(conn.User(), pass)
 	}
 	if err != nil {
 		failure := common.ClassifyAuthError(err)

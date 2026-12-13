@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"net/http/cookiejar"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/webdav/odrvcookie"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/gowebdav"
+	"github.com/yeqing-me/OpenList/v4/drivers/webdav/odrvcookie"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/pkg/gowebdav"
 )
 
 // do others that not defined in Driver interface

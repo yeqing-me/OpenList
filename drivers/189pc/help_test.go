@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/torrent"
+	"github.com/yeqing-me/OpenList/v4/pkg/torrent"
 )
 
 // TestPartSizeMatchesCASSliceSize 上传分片与 CAS 秒传分片必须是同一个值，

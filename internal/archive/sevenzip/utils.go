@@ -5,9 +5,9 @@ import (
 	"io"
 	"io/fs"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/archive/tool"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/internal/archive/tool"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/stream"
 	"github.com/bodgit/sevenzip"
 )
 

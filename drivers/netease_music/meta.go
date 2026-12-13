@@ -3,8 +3,8 @@ package netease_music
 import (
 	"regexp"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
 )
 
 type Addition struct {

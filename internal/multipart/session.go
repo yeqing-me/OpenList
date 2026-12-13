@@ -13,13 +13,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/google/uuid"
 )
 
@@ -221,8 +221,7 @@ func (m *Manager) StartGC() {
 
 func (m *Manager) ensureGC() {
 	m.gcOnce.Do(func() {
-		// sweep ring files orphaned by a previous run; bootstrap's CleanTempDir
-		// only runs when no transfer tasks are pending, so do not rely on it
+		// sweep ring files orphaned by a previous run
 		_ = os.RemoveAll(m.dir())
 		go func() {
 			ticker := time.NewTicker(gcInterval)

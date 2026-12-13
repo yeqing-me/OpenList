@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
 type Open123 struct {
@@ -260,14 +260,6 @@ func (d *Open123) GetDetails(ctx context.Context) (*model.StorageDetails, error)
 			UsedSpace:  userInfo.Data.SpaceUsed,
 		},
 	}, nil
-}
-
-func (d *Open123) OfflineDownload(ctx context.Context, url string, dir model.Obj, callback string) (int, error) {
-	return d.createOfflineDownloadTask(ctx, url, dir.GetID(), callback)
-}
-
-func (d *Open123) OfflineDownloadProcess(ctx context.Context, taskID int) (float64, int, error) {
-	return d.queryOfflineDownloadStatus(ctx, taskID)
 }
 
 var (

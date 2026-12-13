@@ -1,8 +1,8 @@
 package ctfile
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
 )
 
 // Addition holds all user-configurable fields for the CtFile driver.

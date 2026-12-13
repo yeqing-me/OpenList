@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
 )
 
 func TestRequestReturnsErrorWhenTokenIsMissing(t *testing.T) {

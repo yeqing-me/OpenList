@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/task"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/task"
 )
 
 func TestTaskExtensionRestoresAPIURL(t *testing.T) {

@@ -3,13 +3,7 @@
 
   <p><em>OpenList is a resilient, long-term governance, community-driven fork of AList — built to defend open source against trust-based attacks.</em></p>
 
-  <img src="https://goreportcard.com/badge/github.com/OpenListTeam/OpenList/v3" alt="latest version" />
-  <a href="https://github.com/OpenListTeam/OpenList/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList" alt="License" /></a>
-  <a href="https://github.com/OpenListTeam/OpenList/actions?query=workflow%3ABuild"><img src="https://img.shields.io/github/actions/workflow/status/OpenListTeam/OpenList/build.yml?branch=main" alt="Build status" /></a>
-  <a href="https://github.com/OpenListTeam/OpenList/releases"><img src="https://img.shields.io/github/release/OpenListTeam/OpenList" alt="latest version" /></a>
 
-  <a href="https://github.com/OpenListTeam/OpenList/discussions"><img src="https://img.shields.io/github/discussions/OpenListTeam/OpenList?color=%23ED8936" alt="discussions" /></a>
-  <a href="https://github.com/OpenListTeam/OpenList/releases"><img src="https://img.shields.io/github/downloads/OpenListTeam/OpenList/total?color=%239F7AEA&logo=github" alt="Downloads" /></a>
 </div>
 
 ---
@@ -92,7 +86,7 @@ Thank you for your support and understanding of the OpenList project.
   - [x] [Doubao](https://www.doubao.com)
   - [x] [Febbox](https://www.febbox.com)
   - [x] [GitHub](https://github.com)
-  - [x] [OpenList](https://github.com/OpenListTeam/OpenList)
+  - [x] [OpenList](https://github.com/yeqing-me/OpenList)
   - [x] [Teldrive](https://github.com/tgdrive/teldrive)
   - [x] [Weiyun](https://www.weiyun.com)
   - [x] [DingTalk Docs](https://alidocs.dingtalk.com/)
@@ -129,7 +123,7 @@ Thank you for your support and understanding of the OpenList project.
 
 ## Discussion
 
-Please refer to [*Discussions*](https://github.com/OpenListTeam/OpenList/discussions) for raising general questions, ***Issues* is for bug reports and feature requests only.**
+Please refer to [*Discussions*](https://github.com/yeqing-me/OpenList/discussions) for raising general questions, ***Issues* is for bug reports and feature requests only.**
 
 ## Sponsor
 
@@ -171,5 +165,5 @@ We sincerely thank the author [Xhofe](https://github.com/Xhofe) of the original 
 
 Thanks goes to these wonderful people:
 
-[![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/OpenListTeam/OpenList/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=OpenListTeam/OpenList)](https://github.com/yeqing-me/OpenList/graphs/contributors)
 

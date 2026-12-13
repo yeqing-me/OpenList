@@ -1,6 +1,6 @@
 package data
 
-import "github.com/OpenListTeam/OpenList/v4/cmd/flags"
+import "github.com/yeqing-me/OpenList/v4/cmd/flags"
 
 func InitData() {
 	initUser()

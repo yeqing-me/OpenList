@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/cron"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/drivers/base"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/pkg/cron"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
 )
@@ -264,15 +264,6 @@ func (y *Cloud189PC) Move(ctx context.Context, srcObj, dstDir model.Obj) (model.
 		return nil, err
 	}
 
-	// 跟随移动 torrent 文件
-	if !srcObj.IsDir() {
-		var srcFolderId string
-		if f, ok := srcObj.(*Cloud189File); ok {
-			srcFolderId = f.ParentID
-		}
-		y.torrentFollowMove(srcFolderId, srcObj.GetName(), dstDir)
-	}
-
 	return srcObj, nil
 }
 
@@ -310,11 +301,6 @@ func (y *Cloud189PC) Rename(ctx context.Context, srcObj model.Obj, newName strin
 		return nil, err
 	}
 
-	// 跟随重命名 torrent 文件
-	if f, ok := srcObj.(*Cloud189File); ok {
-		y.torrentFollowRename(f.ParentID, srcObj.GetName(), newName)
-	}
-
 	switch f := srcObj.(type) {
 	case *Cloud189File:
 		return resp.toFile(f), nil
@@ -338,15 +324,6 @@ func (y *Cloud189PC) Copy(ctx context.Context, srcObj, dstDir model.Obj) error {
 	}
 	if err = y.WaitBatchTask("COPY", resp.TaskID, time.Second); err != nil {
 		return err
-	}
-
-	// 跟随复制 torrent 文件
-	if !srcObj.IsDir() {
-		var srcFolderId string
-		if f, ok := srcObj.(*Cloud189File); ok {
-			srcFolderId = f.ParentID
-		}
-		y.torrentFollowCopy(srcFolderId, srcObj.GetName(), dstDir)
 	}
 
 	return nil

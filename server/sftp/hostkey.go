@@ -9,8 +9,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/OpenListTeam/OpenList/v4/cmd/flags"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/cmd/flags"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"golang.org/x/crypto/ssh"
 )
 

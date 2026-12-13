@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
 )
 
 type BaseResp struct {

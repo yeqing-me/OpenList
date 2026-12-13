@@ -3,8 +3,8 @@ package db
 import (
 	"encoding/base64"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/pkg/errors"
 )
@@ -21,14 +21,6 @@ func GetUserByName(username string) (*model.User, error) {
 	user := model.User{Username: username}
 	if err := db.Where(user).First(&user).Error; err != nil {
 		return nil, errors.Wrapf(err, "failed find user")
-	}
-	return &user, nil
-}
-
-func GetUserBySSOID(ssoID string) (*model.User, error) {
-	user := model.User{SsoID: ssoID}
-	if err := db.Where(user).First(&user).Error; err != nil {
-		return nil, errors.Wrapf(err, "The single sign on platform is not bound to any users")
 	}
 	return &user, nil
 }

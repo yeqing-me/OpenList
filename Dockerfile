@@ -1,5 +1,5 @@
-### Default image is base. You can add other support by modifying BASE_IMAGE_TAG. The following parameters are supported: base (default), aria2, ffmpeg, aio
-ARG BASE_IMAGE_TAG=base@sha256:c34895db036a4bb64ea329330b38ab80a419d9416857bc09cbc955cfb249dca8
+### Default image is base. BASE_IMAGE_TAG selects the base variant: base (default) or ffmpeg.
+ARG BASE_IMAGE_TAG=base
 
 FROM alpine:edge AS builder
 LABEL stage=go-builder
@@ -10,10 +10,9 @@ RUN go mod download
 COPY ./ ./
 RUN bash build.sh release docker
 
-FROM openlistteam/openlist-base-image:${BASE_IMAGE_TAG}
+FROM ghcr.io/yeqing-me/openlist-base-image:${BASE_IMAGE_TAG}
 LABEL MAINTAINER="OpenList"
 ARG INSTALL_FFMPEG=false
-ARG INSTALL_ARIA2=false
 ARG USER=openlist
 ARG UID=1001
 ARG GID=1001
@@ -30,7 +29,7 @@ COPY --chmod=755 --chown=${UID}:${GID} entrypoint.sh /entrypoint.sh
 USER ${USER}
 RUN /entrypoint.sh version
 
-ENV UMASK=022 RUN_ARIA2=${INSTALL_ARIA2}
+ENV UMASK=022
 VOLUME /opt/openlist/data/
 EXPOSE 5244 5245
 CMD [ "/entrypoint.sh" ]

@@ -10,12 +10,12 @@ import (
 	"os"
 	"strings"
 
-	_ "github.com/OpenListTeam/OpenList/v4/drivers"
-	"github.com/OpenListTeam/OpenList/v4/internal/bootstrap"
-	"github.com/OpenListTeam/OpenList/v4/internal/bootstrap/data"
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	_ "github.com/yeqing-me/OpenList/v4/drivers"
+	"github.com/yeqing-me/OpenList/v4/internal/bootstrap"
+	"github.com/yeqing-me/OpenList/v4/internal/bootstrap/data"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
 )

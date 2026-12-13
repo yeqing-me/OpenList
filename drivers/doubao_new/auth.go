@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/pkg/cookie"
+	"github.com/yeqing-me/OpenList/v4/drivers/base"
+	"github.com/yeqing-me/OpenList/v4/pkg/cookie"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
 	"golang.org/x/crypto/pbkdf2"

@@ -1,6 +1,6 @@
 package chunk
 
-import "github.com/OpenListTeam/OpenList/v4/internal/model"
+import "github.com/yeqing-me/OpenList/v4/internal/model"
 
 type chunkObject struct {
 	model.Object

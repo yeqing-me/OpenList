@@ -6,15 +6,13 @@ const (
 	STYLE
 	PREVIEW
 	GLOBAL
-	OFFLINE_DOWNLOAD
+	_
 	INDEX
-	SSO
-	LDAP
+	_
+	_
 	S3
 	FTP
 	TRAFFIC
-	MEDIA
-	TRANSCODE
 )
 
 const (

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
 )
 
 func TestRemoveDeletesThumbCache(t *testing.T) {
@@ -91,6 +91,7 @@ func TestCopyForMoveHandlesReadOnlyDirectory(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer os.Chmod(srcPath, 0o755)
+	defer os.Chmod(dstPath, 0o755)
 
 	driver := &Local{mkdirPerm: 0o755}
 	if err := driver.copyForMove(srcPath, dstPath); err != nil {

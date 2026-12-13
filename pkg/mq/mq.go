@@ -3,7 +3,7 @@ package mq
 import (
 	"sync"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/generic"
+	"github.com/yeqing-me/OpenList/v4/pkg/generic"
 )
 
 type Message[T any] struct {

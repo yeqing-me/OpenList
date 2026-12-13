@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/rclone/rclone/lib/readers"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
+	"github.com/yeqing-me/OpenList/v4/pkg/http_range"
 	"github.com/go-resty/resty/v2"
 	log "github.com/sirupsen/logrus"
 )

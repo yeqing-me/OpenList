@@ -5,7 +5,7 @@ import (
 	stdpath "path"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
 )
 
 // FixAndCleanPath

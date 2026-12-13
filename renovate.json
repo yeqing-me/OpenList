@@ -6,7 +6,7 @@
   "packageRules": [
     {
       "matchManagers": ["dockerfile", "docker-compose"],
-      "matchPackageNames": ["alpine", "ghcr.io/openlistteam/openlist-base-image", "openlistteam/openlist:latest"],
+      "matchPackageNames": ["alpine", "ghcr.io/yeqing-me/openlist-base-image", "ghcr.io/yeqing-me/openlist:latest"],
       "enabled": false
     }
   ]

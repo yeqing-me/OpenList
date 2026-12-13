@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/singleflight"
+	"github.com/yeqing-me/OpenList/v4/pkg/singleflight"
 	"github.com/jlaffaye/ftp"
 )
 

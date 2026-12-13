@@ -4,26 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	pkgerr "github.com/pkg/errors"
-	"gorm.io/gorm"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
 )
-
-func TestCanLdapAutoRegister(t *testing.T) {
-	if !canLdapAutoRegister(pkgerr.Wrapf(gorm.ErrRecordNotFound, "failed find user")) {
-		t.Fatal("missing local user should fall back to LDAP registration")
-	}
-	for _, err := range []error{
-		errs.EmptyUsername,
-		errors.New("database is locked (5) (SQLITE_BUSY)"),
-		errors.New("disk I/O error"),
-		nil,
-	} {
-		if canLdapAutoRegister(err) {
-			t.Fatalf("canLdapAutoRegister(%v) = true", err)
-		}
-	}
-}
 
 func TestProtocolAuthError(t *testing.T) {
 	busy := protocolAuthError(errors.New("database is locked (5) (SQLITE_BUSY)"))

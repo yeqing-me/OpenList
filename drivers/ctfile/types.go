@@ -18,11 +18,11 @@ type Resp struct {
 
 // profileResp holds the fields returned by POST /user/info/profile.
 type profileResp struct {
-	UserID     int64  `json:"userid"`
-	UserName   string `json:"username"`
-	NickName   string `json:"nick_name"`
-	GroupName  string `json:"group_name"`
-	MaxFileSz  int64  `json:"max_filesize"`
+	UserID    int64  `json:"userid"`
+	UserName  string `json:"username"`
+	NickName  string `json:"nick_name"`
+	GroupName string `json:"group_name"`
+	MaxFileSz int64  `json:"max_filesize"`
 }
 
 // folderEntry is a single folder in folder/list results.
@@ -35,13 +35,13 @@ type folderEntry struct {
 
 // fileEntry is a single file in file/list results.
 type fileEntry struct {
-	Key     string `json:"key"`
-	Name    string `json:"name"`
-	Icon    string `json:"icon"`
-	ImgSrc  string `json:"imgsrc"`
-	Size    int64  `json:"size"`
-	Date    any    `json:"date"`
-	Status  int    `json:"status"` // 1=complete, 2=incomplete (not downloadable)
+	Key    string `json:"key"`
+	Name   string `json:"name"`
+	Icon   string `json:"icon"`
+	ImgSrc string `json:"imgsrc"`
+	Size   int64  `json:"size"`
+	Date   any    `json:"date"`
+	Status int    `json:"status"` // 1=complete, 2=incomplete (not downloadable)
 }
 
 // uploadTicket is the POST /{ns}/file/upload response.

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
 	"github.com/OpenListTeam/tache"
 )
 
@@ -18,7 +18,7 @@ func TestMigratedCopyTaskRecoversNativeFields(t *testing.T) {
 		"state":0,
 		"retry":0,
 		"max_retry":0,
-		"Creator":{"id":1,"username":"admin","password":"","base_path":"/","role":2,"disabled":false,"permission":511,"sso_id":"","allow_ldap":true},
+		"Creator":{"id":1,"username":"admin","password":"","base_path":"/","role":2,"disabled":false,"permission":511},
 		"start_time":"2026-08-11T01:00:00Z",
 		"end_time":"2026-08-11T01:01:00Z",
 		"TotalBytes":42,

@@ -1,6 +1,6 @@
 package doubao_new
 
-import "github.com/OpenListTeam/OpenList/v4/internal/model"
+import "github.com/yeqing-me/OpenList/v4/internal/model"
 
 type BaseResp struct {
 	Code    int    `json:"code"`

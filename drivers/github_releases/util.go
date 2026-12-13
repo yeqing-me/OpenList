@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
+	"github.com/yeqing-me/OpenList/v4/drivers/base"
 	"github.com/go-resty/resty/v2"
 )
 

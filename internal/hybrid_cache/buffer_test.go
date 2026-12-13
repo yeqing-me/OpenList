@@ -5,7 +5,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/hybrid_cache"
+	"github.com/yeqing-me/OpenList/v4/internal/hybrid_cache"
 )
 
 func TestBufferStore(t *testing.T) {

@@ -3,7 +3,7 @@ package db
 import (
 	"fmt"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
 	"gorm.io/gorm"
 )
 

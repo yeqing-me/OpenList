@@ -4,10 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/OpenListTeam/OpenList/v4/cmd/flags"
-	_ "github.com/OpenListTeam/OpenList/v4/drivers"
-	_ "github.com/OpenListTeam/OpenList/v4/internal/archive"
-	_ "github.com/OpenListTeam/OpenList/v4/internal/offline_download"
+	"github.com/yeqing-me/OpenList/v4/cmd/flags"
+	_ "github.com/yeqing-me/OpenList/v4/drivers"
+	_ "github.com/yeqing-me/OpenList/v4/internal/archive"
 	"github.com/spf13/cobra"
 )
 

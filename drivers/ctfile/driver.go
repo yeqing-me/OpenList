@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
 // CtFile implements driver.Driver for 城通网盘 (CtFile) via the OpenAPI
@@ -242,11 +242,11 @@ func parseInt64(s string) (int64, error) {
 }
 
 var (
-	_ driver.Driver      = (*CtFile)(nil)
-	_ driver.MkdirResult = (*CtFile)(nil)
-	_ driver.MoveResult  = (*CtFile)(nil)
+	_ driver.Driver       = (*CtFile)(nil)
+	_ driver.MkdirResult  = (*CtFile)(nil)
+	_ driver.MoveResult   = (*CtFile)(nil)
 	_ driver.RenameResult = (*CtFile)(nil)
-	_ driver.Copy        = (*CtFile)(nil)
-	_ driver.Remove      = (*CtFile)(nil)
-	_ driver.Put         = (*CtFile)(nil)
+	_ driver.Copy         = (*CtFile)(nil)
+	_ driver.Remove       = (*CtFile)(nil)
+	_ driver.Put          = (*CtFile)(nil)
 )

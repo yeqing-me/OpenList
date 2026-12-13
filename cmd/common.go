@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/bootstrap"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/bootstrap"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	log "github.com/sirupsen/logrus"
 )
 

@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/mem"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
+	"github.com/yeqing-me/OpenList/v4/internal/mem"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/pkg/http_range"
 	"golang.org/x/time/rate"
 )
 

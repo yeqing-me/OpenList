@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"github.com/t3rm1n4l/go-mega"
 )
 

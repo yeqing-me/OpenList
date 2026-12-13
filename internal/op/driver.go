@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
 	"github.com/pkg/errors"
 )
 
@@ -172,14 +172,6 @@ func getMainItems(config driver.Config) []driver.Item {
 		Type:     conf.TypeBool,
 		Default:  "false",
 		Required: true,
-	})
-	items = append(items, driver.Item{
-		Name:     "seed_policy",
-		Type:     conf.TypeSelect,
-		Options:  "inherit,on,off",
-		Default:  "inherit",
-		Required: true,
-		Help:     "Override automatic transfer-seed generation for this storage",
 	})
 	return items
 }

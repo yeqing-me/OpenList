@@ -5,10 +5,10 @@ import (
 	"io"
 	"runtime"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	"github.com/OpenListTeam/OpenList/v4/internal/mem"
-	"github.com/OpenListTeam/OpenList/v4/pkg/buffer"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/mem"
+	"github.com/yeqing-me/OpenList/v4/pkg/buffer"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
 // 线程不安全，单线程使用，或者外部加锁保护

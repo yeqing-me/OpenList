@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
 )
 
 // The client must not be able to smuggle credential or routing headers into the

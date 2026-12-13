@@ -3,11 +3,10 @@ package common
 import (
 	"errors"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
 	"github.com/gin-gonic/gin"
-	pkgerr "github.com/pkg/errors"
 	log "github.com/sirupsen/logrus"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
 )
 
 // AuthFailure describes how an authentication path should treat a failure.
@@ -42,9 +41,7 @@ func ClassifyAuthError(err error) AuthFailure {
 	if errs.IsRecordNotFound(err) ||
 		errors.Is(err, errs.EmptyUsername) ||
 		errors.Is(err, errs.WrongPassword) ||
-		errors.Is(err, errs.EmptyPassword) ||
-		errors.Is(err, ErrFailedLdapAuth) ||
-		errors.Is(pkgerr.Cause(err), ErrFailedLdapAuth) {
+		errors.Is(err, errs.EmptyPassword) {
 		return AuthFailure{
 			Code:               401,
 			Message:            model.InvalidUsernameOrPassword,

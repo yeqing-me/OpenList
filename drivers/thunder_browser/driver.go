@@ -8,16 +8,15 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
-	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
-	"github.com/OpenListTeam/OpenList/v4/internal/driver"
-	"github.com/OpenListTeam/OpenList/v4/internal/errs"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/internal/op"
-	streamPkg "github.com/OpenListTeam/OpenList/v4/internal/stream"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
-	hash_extend "github.com/OpenListTeam/OpenList/v4/pkg/utils/hash"
+	"github.com/yeqing-me/OpenList/v4/drivers/base"
+	"github.com/yeqing-me/OpenList/v4/internal/driver"
+	"github.com/yeqing-me/OpenList/v4/internal/errs"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/internal/op"
+	streamPkg "github.com/yeqing-me/OpenList/v4/internal/stream"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
+	hash_extend "github.com/yeqing-me/OpenList/v4/pkg/utils/hash"
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/aws/credentials"
 	"github.com/aws/aws-sdk-go/aws/session"
@@ -780,115 +779,6 @@ func (xc *XunLeiBrowserCommon) IsLogin() bool {
 	}
 	_, err := xc.Request(XLUSER_API_URL+"/user/me", http.MethodGet, nil, nil)
 	return err == nil
-}
-
-// OfflineDownload 离线下载文件
-func (xc *XunLeiBrowserCommon) OfflineDownload(ctx context.Context, fileUrl string, parentDir model.Obj, fileName string) (*OfflineTask, error) {
-	var resp OfflineDownloadResp
-
-	body := base.Json{}
-
-	from := "cloudadd/"
-
-	if xc.UseFluentPlay {
-		body = base.Json{
-			"kind": FILE,
-			"name": fileName,
-			// 流畅播接口 强制将文件放在 "SPACE_FAVORITE" 文件夹
-			//"parent_id":   parentDir.GetID(),
-			"upload_type": UPLOAD_TYPE_URL,
-			"url": base.Json{
-				"url": fileUrl,
-				//"files": []string{"0"}, // 0 表示只下载第一个文件
-			},
-			"params": base.Json{
-				"cookie":      "null",
-				"web_title":   "",
-				"lastSession": "",
-				"flags":       "9",
-				"scene":       "smart_spot_panel",
-				"referer":     "https://x.xunlei.com",
-				"dedup_index": "0",
-			},
-			"need_dedup":  true,
-			"folder_type": "FAVORITE",
-			"space":       ThunderBrowserDriveFluentPlayFolderType,
-		}
-
-		from = "FLUENT_PLAY/sniff_ball/fluent_play/SPACE_FAVORITE"
-	} else {
-		body = base.Json{
-			"kind":        FILE,
-			"name":        fileName,
-			"parent_id":   parentDir.GetID(),
-			"upload_type": UPLOAD_TYPE_URL,
-			"url": base.Json{
-				"url": fileUrl,
-			},
-		}
-
-		if files, ok := parentDir.(*Files); ok {
-			body["space"] = files.GetSpace()
-		} else {
-			// 如果不是 Files 类型，则默认使用 ThunderDriveSpace
-			body["space"] = ThunderDriveSpace
-		}
-	}
-
-	_, err := xc.Request(FILE_API_URL, http.MethodPost, func(r *resty.Request) {
-		r.SetContext(ctx)
-		r.SetQueryParam("_from", from)
-		r.SetBody(&body)
-	}, &resp)
-
-	if err != nil {
-		return nil, err
-	}
-
-	return &resp.Task, err
-}
-
-// OfflineList 获取离线下载任务列表
-func (xc *XunLeiBrowserCommon) OfflineList(ctx context.Context, nextPageToken string) ([]OfflineTask, error) {
-	res := make([]OfflineTask, 0)
-
-	var resp OfflineListResp
-	_, err := xc.Request(TASK_API_URL, http.MethodGet, func(req *resty.Request) {
-		req.SetContext(ctx).
-			SetQueryParams(map[string]string{
-				"type":       "offline",
-				"limit":      "10000",
-				"page_token": nextPageToken,
-				"space":      "default/*",
-			})
-	}, &resp)
-
-	if err != nil {
-		return nil, fmt.Errorf("failed to get offline list: %w", err)
-	}
-	res = append(res, resp.Tasks...)
-
-	return res, nil
-}
-
-func (xc *XunLeiBrowserCommon) DeleteOfflineTasks(ctx context.Context, taskIDs []string) error {
-	queryParams := map[string]string{
-		"task_ids": strings.Join(taskIDs, ","),
-		"_t":       strconv.FormatInt(time.Now().UnixMilli(), 10),
-	}
-	if xc.UseFluentPlay {
-		queryParams["space"] = ThunderBrowserDriveFluentPlayFolderType
-	}
-
-	_, err := xc.Request(TASK_API_URL, http.MethodDelete, func(req *resty.Request) {
-		req.SetContext(ctx).
-			SetQueryParams(queryParams)
-	}, nil)
-	if err != nil {
-		return fmt.Errorf("failed to delete tasks %v: %w", taskIDs, err)
-	}
-
-	return nil
 }
 
 func (xc *XunLeiBrowserCommon) CoreLogin(username string, password string) (sessionID string, err error) {

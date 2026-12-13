@@ -1,7 +1,7 @@
 package bootstrap
 
 import (
-	"github.com/OpenListTeam/OpenList/v4/internal/search"
+	"github.com/yeqing-me/OpenList/v4/internal/search"
 	log "github.com/sirupsen/logrus"
 )
 

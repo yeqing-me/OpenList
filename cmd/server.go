@@ -6,7 +6,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/bootstrap"
+	"github.com/yeqing-me/OpenList/v4/internal/bootstrap"
 	"github.com/spf13/cobra"
 )
 

@@ -9,7 +9,7 @@ import (
 )
 
 // See document https://www.yuque.com/aliyundrive/zpfszx/mqocg38hlxzc5vcd
-// See issue https://github.com/OpenListTeam/OpenList/issues/724
+// See issue https://github.com/yeqing-me/OpenList/issues/724
 // We got limit per user per app, so the limiter should be global.
 
 type limiterType int

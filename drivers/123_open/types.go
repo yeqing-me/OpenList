@@ -4,8 +4,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
 type ApiInfo struct {
@@ -202,20 +202,5 @@ type SHA1ReuseResp struct {
 	Data struct {
 		FileID int64 `json:"fileID"`
 		Reuse  bool  `json:"reuse"`
-	} `json:"data"`
-}
-
-type OfflineDownloadResp struct {
-	BaseResp
-	Data struct {
-		TaskID int `json:"taskID"`
-	} `json:"data"`
-}
-
-type OfflineDownloadProcessResp struct {
-	BaseResp
-	Data struct {
-		Process float64 `json:"process"`
-		Status  int     `json:"status"`
 	} `json:"data"`
 }

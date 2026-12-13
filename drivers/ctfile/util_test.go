@@ -61,8 +61,8 @@ func TestStripIDPrefix(t *testing.T) {
 		{"d123", "123"},
 		{"f456", "456"},
 		{"abc", "abc"},
-		{"d", "d"},    // no digit follows → keep as-is
-		{"f", "f"},    // no digit follows → keep as-is
+		{"d", "d"}, // no digit follows → keep as-is
+		{"f", "f"}, // no digit follows → keep as-is
 		{"d0", "0"},
 		{"", ""},
 		{"123", "123"},
@@ -349,4 +349,3 @@ func TestSessionMissing(t *testing.T) {
 // ---------------------------------------------------------------------------
 // helper: background context for tests (unused now — kept as reference)
 // ---------------------------------------------------------------------------
-

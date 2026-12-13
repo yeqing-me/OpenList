@@ -11,12 +11,12 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/OpenListTeam/OpenList/v4/internal/conf"
-	hcache "github.com/OpenListTeam/OpenList/v4/internal/hybrid_cache"
-	"github.com/OpenListTeam/OpenList/v4/internal/model"
-	"github.com/OpenListTeam/OpenList/v4/pkg/buffer"
-	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
-	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/internal/conf"
+	hcache "github.com/yeqing-me/OpenList/v4/internal/hybrid_cache"
+	"github.com/yeqing-me/OpenList/v4/internal/model"
+	"github.com/yeqing-me/OpenList/v4/pkg/buffer"
+	"github.com/yeqing-me/OpenList/v4/pkg/http_range"
+	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 	"go4.org/readerutil"
 )
 
