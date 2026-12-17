@@ -38,6 +38,9 @@ var (
 	DefaultMaxAuthRetries = 5
 )
 
+// FullPermission enables every defined user permission bit except reserved bit 2.
+const FullPermission int32 = ((1 << 14) - 1) &^ (1 << 2)
+
 type User struct {
 	ID       uint   `json:"id" gorm:"primaryKey"`                      // unique key
 	Username string `json:"username" gorm:"unique" binding:"required"` // username

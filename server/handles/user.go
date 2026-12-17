@@ -29,20 +29,40 @@ func ListUsers(c *gin.Context) {
 	})
 }
 
+type CreateUserReq struct {
+	Username   string `json:"username" binding:"required"`
+	Password   string `json:"password"`
+	BasePath   string `json:"base_path"`
+	Role       int    `json:"role"`
+	Permission *int32 `json:"permission"`
+	Disabled   bool   `json:"disabled"`
+}
+
 func CreateUser(c *gin.Context) {
-	var req model.User
+	var req CreateUserReq
 	if err := c.ShouldBind(&req); err != nil {
 		common.ErrorResp(c, err, 400)
 		return
 	}
-	if req.IsAdmin() || req.IsGuest() {
+	user := model.User{
+		Username:   req.Username,
+		Password:   req.Password,
+		BasePath:   req.BasePath,
+		Role:       req.Role,
+		Permission: model.FullPermission,
+		Disabled:   req.Disabled,
+	}
+	if req.Permission != nil {
+		user.Permission = *req.Permission
+	}
+	if user.IsAdmin() || user.IsGuest() {
 		common.ErrorStrResp(c, "admin or guest user can not be created", 400, true)
 		return
 	}
-	req.SetPassword(req.Password)
-	req.Password = ""
-	req.Authn = "[]"
-	if err := op.CreateUser(&req); err != nil {
+	user.SetPassword(user.Password)
+	user.Password = ""
+	user.Authn = "[]"
+	if err := op.CreateUser(&user); err != nil {
 		common.ErrorResp(c, err, 500, true)
 	} else {
 		common.SuccessResp(c)
