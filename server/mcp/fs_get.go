@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	stdpath "path"
-	"strings"
 
 	"github.com/yeqing-me/OpenList/v4/internal/conf"
 	"github.com/yeqing-me/OpenList/v4/internal/errs"
@@ -67,15 +66,6 @@ func (s *Server) callFSGet(c *gin.Context, raw json.RawMessage) (any, *rpcError)
 	}
 
 	parentPath := stdpath.Dir(reqPath)
-	var related []model.Obj
-	if !obj.IsDir() && utils.GetFileType(obj.GetName()) == conf.VIDEO {
-		sameLevelFiles, err := fs.List(ctx, parentPath, &fs.ListArgs{})
-		if err == nil {
-			related = filterRelatedObjs(sameLevelFiles, obj)
-		}
-	}
-
-	parentMeta, _ := op.GetNearestMeta(parentPath)
 	thumb, _ := model.GetThumb(obj)
 	mountDetails, _ := model.GetStorageDetails(obj)
 	return handles.FsGetResp{
@@ -96,7 +86,6 @@ func (s *Server) callFSGet(c *gin.Context, raw json.RawMessage) (any, *rpcError)
 		Readme:   getReadme(meta, reqPath),
 		Header:   getHeader(meta, reqPath),
 		Provider: provider,
-		Related:  toObjResp(related, parentPath, isEncrypt(parentMeta, parentPath)),
 	}, nil
 }
 
@@ -153,18 +142,4 @@ func buildFSGetRawURL(ctx context.Context, c *gin.Context, reqPath string, obj m
 	}
 	defer link.Close()
 	return link.URL, provider, nil
-}
-
-func filterRelatedObjs(objs []model.Obj, obj model.Obj) []model.Obj {
-	related := make([]model.Obj, 0)
-	nameWithoutExt := strings.TrimSuffix(obj.GetName(), stdpath.Ext(obj.GetName()))
-	for _, current := range objs {
-		if current.GetName() == obj.GetName() {
-			continue
-		}
-		if strings.HasPrefix(current.GetName(), nameWithoutExt) {
-			related = append(related, current)
-		}
-	}
-	return related
 }

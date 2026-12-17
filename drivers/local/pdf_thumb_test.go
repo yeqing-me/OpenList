@@ -2,19 +2,9 @@ package local
 
 import (
 	"testing"
-
-	"github.com/yeqing-me/OpenList/v4/internal/conf"
 )
 
 func TestSupportsThumbnail(t *testing.T) {
-	oldImages := conf.SlicesMap[conf.ImageTypes]
-	oldVideos := conf.SlicesMap[conf.VideoTypes]
-	conf.SlicesMap[conf.ImageTypes] = []string{"jpg"}
-	conf.SlicesMap[conf.VideoTypes] = []string{"mp4"}
-	t.Cleanup(func() {
-		conf.SlicesMap[conf.ImageTypes] = oldImages
-		conf.SlicesMap[conf.VideoTypes] = oldVideos
-	})
 
 	tests := []struct {
 		name         string

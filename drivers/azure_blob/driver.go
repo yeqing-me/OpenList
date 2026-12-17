@@ -331,10 +331,7 @@ func (d *AzureBlob) Put(ctx context.Context, dstDir model.Obj, stream model.File
 	}, nil
 }
 
-// The following methods related to archive handling are not implemented yet.
-// func (d *AzureBlob) GetArchiveMeta(...) {...}
-// func (d *AzureBlob) ListArchive(...) {...}
-// func (d *AzureBlob) Extract(...) {...}
+// The following method related to archive handling is not implemented yet.
 // func (d *AzureBlob) ArchiveDecompress(...) {...}
 
 // Ensure AzureBlob implements the driver.Driver interface.

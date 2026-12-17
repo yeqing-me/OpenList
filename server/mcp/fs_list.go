@@ -53,8 +53,7 @@ func (s *Server) callFSList(c *gin.Context, raw json.RawMessage) (any, *rpcError
 	}
 
 	write := common.CanWrite(user, meta, reqPath)
-	writeContentBypass := common.CanWriteContentBypassUserPerms(meta, reqPath)
-	canWriteContentAtPath := write && (user.CanWriteContent() || writeContentBypass)
+	canWriteContentAtPath := write && user.CanWriteContent()
 	if args.Refresh && !canWriteContentAtPath {
 		return nil, &rpcError{Code: -32003, Message: "refresh without permission"}
 	}
@@ -73,7 +72,6 @@ func (s *Server) callFSList(c *gin.Context, raw json.RawMessage) (any, *rpcError
 		Content:            toObjResp(paged, reqPath, isEncrypt(meta, reqPath)),
 		Total:              int64(total),
 		Write:              write,
-		WriteContentBypass: writeContentBypass,
 		Provider:           "unknown",
 		Readme:             getReadme(meta, reqPath),
 		Header:             getHeader(meta, reqPath),

@@ -3,7 +3,6 @@ package handles
 import (
 	"fmt"
 	stdpath "path"
-	"strings"
 	"time"
 
 	"github.com/yeqing-me/OpenList/v4/internal/conf"
@@ -52,7 +51,6 @@ type FsListResp struct {
 	Readme             string    `json:"readme"`
 	Header             string    `json:"header"`
 	Write              bool      `json:"write"`
-	WriteContentBypass bool      `json:"write_content_bypass"`
 	Provider           string    `json:"provider"`
 	DirectUploadTools  []string  `json:"direct_upload_tools,omitempty"`
 }
@@ -64,11 +62,6 @@ func FsListSplit(c *gin.Context) {
 		return
 	}
 	req.Validate()
-	if strings.HasPrefix(req.Path, "/@s") {
-		req.Path = strings.TrimPrefix(req.Path, "/@s")
-		SharingList(c, &req)
-		return
-	}
 	user := c.Request.Context().Value(conf.UserKey).(*model.User)
 	if user.IsGuest() && user.Disabled {
 		common.ErrorStrResp(c, "Guest user is disabled, login please", 401)
@@ -93,7 +86,7 @@ func FsList(c *gin.Context, req *ListReq, user *model.User) {
 		common.ErrorStrResp(c, "password is incorrect or you have no permission", 403)
 		return
 	}
-	canWriteContentAtPath := common.CanWrite(user, meta, reqPath) && (user.CanWriteContent() || common.CanWriteContentBypassUserPerms(meta, reqPath))
+	canWriteContentAtPath := common.CanWrite(user, meta, reqPath) && user.CanWriteContent()
 	if req.Refresh && !canWriteContentAtPath {
 		common.ErrorStrResp(c, "Refresh without permission", 403)
 		return
@@ -121,7 +114,6 @@ func FsList(c *gin.Context, req *ListReq, user *model.User) {
 		Readme:             getReadme(meta, reqPath),
 		Header:             getHeader(meta, reqPath),
 		Write:              common.CanWrite(user, meta, reqPath),
-		WriteContentBypass: common.CanWriteContentBypassUserPerms(meta, reqPath),
 		Provider:           provider,
 		DirectUploadTools:  directUploadTools,
 	})
@@ -259,18 +251,12 @@ type FsGetResp struct {
 	Readme   string    `json:"readme"`
 	Header   string    `json:"header"`
 	Provider string    `json:"provider"`
-	Related  []ObjResp `json:"related"`
 }
 
 func FsGetSplit(c *gin.Context) {
 	var req FsGetReq
 	if err := c.ShouldBind(&req); err != nil {
 		common.ErrorResp(c, err, 400)
-		return
-	}
-	if strings.HasPrefix(req.Path, "/@s") {
-		req.Path = strings.TrimPrefix(req.Path, "/@s")
-		SharingGet(c, &req)
 		return
 	}
 	user := c.Request.Context().Value(conf.UserKey).(*model.User)
@@ -349,14 +335,6 @@ func FsGet(c *gin.Context, req *FsGetReq, user *model.User) {
 		}
 	}
 	parentPath := stdpath.Dir(reqPath)
-	var related []model.Obj
-	if !obj.IsDir() && utils.GetFileType(obj.GetName()) == conf.VIDEO {
-		sameLevelFiles, err := fs.List(c.Request.Context(), parentPath, &fs.ListArgs{})
-		if err == nil {
-			related = filterRelated(sameLevelFiles, obj)
-		}
-	}
-	parentMeta, _ := op.GetNearestMeta(parentPath)
 	thumb, _ := model.GetThumb(obj)
 	mountDetails, _ := model.GetStorageDetails(obj)
 	common.SuccessResp(c, FsGetResp{
@@ -377,22 +355,7 @@ func FsGet(c *gin.Context, req *FsGetReq, user *model.User) {
 		Readme:   getReadme(meta, reqPath),
 		Header:   getHeader(meta, reqPath),
 		Provider: provider,
-		Related:  toObjsResp(related, parentPath, isEncrypt(parentMeta, parentPath)),
 	})
-}
-
-func filterRelated(objs []model.Obj, obj model.Obj) []model.Obj {
-	var related []model.Obj
-	nameWithoutExt := strings.TrimSuffix(obj.GetName(), stdpath.Ext(obj.GetName()))
-	for _, o := range objs {
-		if o.GetName() == obj.GetName() {
-			continue
-		}
-		if strings.HasPrefix(o.GetName(), nameWithoutExt) {
-			related = append(related, o)
-		}
-	}
-	return related
 }
 
 type FsOtherReq struct {

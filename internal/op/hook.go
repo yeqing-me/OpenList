@@ -36,22 +36,6 @@ func HandleObjsUpdateHook(ctx context.Context, parent string, objs []model.Obj) 
 type SettingItemHook func(item *model.SettingItem) error
 
 var settingItemHooks = map[string]SettingItemHook{
-	conf.VideoTypes: func(item *model.SettingItem) error {
-		conf.SlicesMap[conf.VideoTypes] = strings.Split(item.Value, ",")
-		return nil
-	},
-	conf.AudioTypes: func(item *model.SettingItem) error {
-		conf.SlicesMap[conf.AudioTypes] = strings.Split(item.Value, ",")
-		return nil
-	},
-	conf.ImageTypes: func(item *model.SettingItem) error {
-		conf.SlicesMap[conf.ImageTypes] = strings.Split(item.Value, ",")
-		return nil
-	},
-	conf.TextTypes: func(item *model.SettingItem) error {
-		conf.SlicesMap[conf.TextTypes] = strings.Split(item.Value, ",")
-		return nil
-	},
 	conf.ProxyTypes: func(item *model.SettingItem) error {
 		conf.SlicesMap[conf.ProxyTypes] = strings.Split(item.Value, ",")
 		return nil

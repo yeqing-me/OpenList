@@ -7,8 +7,9 @@ import (
 )
 
 // CleanupRemovedFeatures removes settings, tables, task rows and columns left
-// behind by the media library, transcode, seed, offline download, SSO and LDAP
-// features that have been removed from OpenList.
+// behind by features that have been removed from OpenList, including the media
+// library, transcode, seed, offline download, SSO, LDAP, announcement, preview,
+// package download, sharing and open-write features.
 func CleanupRemovedFeatures() {
 	if err := db.CleanupRemovedFeatures(); err != nil {
 		utils.Log.Errorf("[CleanupRemovedFeatures] failed to remove legacy data: %v", err)

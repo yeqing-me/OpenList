@@ -2,13 +2,11 @@ package iso9660
 
 import (
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
 
 	"github.com/yeqing-me/OpenList/v4/internal/archive/tool"
-	"github.com/yeqing-me/OpenList/v4/internal/errs"
 	"github.com/yeqing-me/OpenList/v4/internal/model"
 	"github.com/yeqing-me/OpenList/v4/internal/stream"
 	"github.com/kdomanski/iso9660"
@@ -23,51 +21,6 @@ func (ISO9660) AcceptedExtensions() []string {
 
 func (ISO9660) AcceptedMultipartExtensions() map[string]tool.MultipartExtension {
 	return map[string]tool.MultipartExtension{}
-}
-
-func (ISO9660) GetMeta(ss []*stream.SeekableStream, args model.ArchiveArgs) (model.ArchiveMeta, error) {
-	return &model.ArchiveMetaInfo{
-		Comment:   "",
-		Encrypted: false,
-	}, nil
-}
-
-func (ISO9660) List(ss []*stream.SeekableStream, args model.ArchiveInnerArgs) ([]model.Obj, error) {
-	img, err := getImage(ss[0])
-	if err != nil {
-		return nil, err
-	}
-	dir, err := getObj(img, args.InnerPath)
-	if err != nil {
-		return nil, err
-	}
-	if !dir.IsDir() {
-		return nil, errs.NotFolder
-	}
-	children, err := dir.GetChildren()
-	if err != nil {
-		return nil, err
-	}
-	ret := make([]model.Obj, 0, len(children))
-	for _, child := range children {
-		ret = append(ret, toModelObj(child))
-	}
-	return ret, nil
-}
-
-func (ISO9660) Extract(ss []*stream.SeekableStream, args model.ArchiveInnerArgs) (io.ReadCloser, int64, error) {
-	img, err := getImage(ss[0])
-	if err != nil {
-		return nil, 0, err
-	}
-	obj, err := getObj(img, args.InnerPath)
-	if err != nil {
-		return nil, 0, err
-	}
-	if obj.IsDir() {
-		return nil, 0, errs.NotFile
-	}
-	return io.NopCloser(obj.Reader()), obj.Size(), nil
 }
 
 func (ISO9660) Decompress(ss []*stream.SeekableStream, outputPath string, args model.ArchiveInnerArgs, up model.UpdateProgress) error {

@@ -20,13 +20,8 @@ var (
 	StreamPeekFail     = errors.New("StreamPeekFail")
 	TemporaryCapacity  = errors.New("temporary capacity unavailable")
 
-	UnknownArchiveFormat      = errors.New("unknown archive format")
-	WrongArchivePassword      = errors.New("wrong archive password")
-	DriverExtractNotSupported = errors.New("driver extraction not supported")
-
-	WrongShareCode  = errors.New("wrong share code")
-	InvalidSharing  = errors.New("invalid sharing")
-	SharingNotFound = errors.New("sharing not found")
+	UnknownArchiveFormat = errors.New("unknown archive format")
+	WrongArchivePassword = errors.New("wrong archive password")
 )
 
 // NewErr wrap constant error with an extra message

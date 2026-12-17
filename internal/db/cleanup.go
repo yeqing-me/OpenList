@@ -18,13 +18,14 @@ var removedFeatureTables = []string{
 	"media_playlists",
 	"media_scan_paths",
 	"media_user_data",
+	"sharing_dbs",
 }
 
 var removedFeatureTaskKeys = []string{"download", "transfer"}
 
 // CleanupRemovedFeatures removes database artifacts left by features that are
-// no longer part of OpenList: deprecated settings, legacy task rows, media
-// tables and removed model columns.
+// no longer part of OpenList: deprecated settings, legacy task rows, removed
+// tables and columns.
 func CleanupRemovedFeatures() error {
 	var errs []error
 
@@ -57,6 +58,8 @@ func CleanupRemovedFeatures() error {
 		{&model.User{}, "User", "sso_id"},
 		{&model.User{}, "User", "allow_ldap"},
 		{&model.Storage{}, "Storage", "seed_policy"},
+		{&model.Meta{}, "Meta", "write"},
+		{&model.Meta{}, "Meta", "w_sub"},
 	} {
 		if !migrator.HasColumn(column.model, column.column) {
 			continue

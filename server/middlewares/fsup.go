@@ -34,7 +34,7 @@ func FsUp(c *gin.Context) {
 		c.Abort()
 		return
 	}
-	if !user.CanWriteContent() && !common.CanWriteContentBypassUserPerms(parentMeta, parentPath) {
+	if !user.CanWriteContent() {
 		common.ErrorResp(c, errs.PermissionDenied, 403)
 		c.Abort()
 		return

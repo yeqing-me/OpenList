@@ -78,44 +78,11 @@ type ArchiveInnerArgs struct {
 	InnerPath string
 }
 
-type ArchiveMetaArgs struct {
-	ArchiveArgs
-	Refresh bool
-}
-
-type ArchiveListArgs struct {
-	ArchiveInnerArgs
-	Refresh bool
-}
-
 type ArchiveDecompressArgs struct {
 	ArchiveInnerArgs
 	CacheFull     bool
 	PutIntoNewDir bool
 	Overwrite     bool
-}
-
-type SharingListArgs struct {
-	Refresh  bool
-	Pwd      string
-	ClientIP string
-}
-
-type SharingArchiveMetaArgs struct {
-	ArchiveMetaArgs
-	Pwd      string
-	ClientIP string
-}
-
-type SharingArchiveListArgs struct {
-	ArchiveListArgs
-	Pwd      string
-	ClientIP string
-}
-
-type SharingLinkArgs struct {
-	Pwd string
-	LinkArgs
 }
 
 type RangeReaderIF interface {

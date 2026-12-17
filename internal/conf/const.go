@@ -12,7 +12,6 @@ const (
 	// site
 	VERSION      = "version"
 	SiteTitle    = "site_title"
-	Announcement = "announcement"
 	AllowIndexed = "allow_indexed"
 	AllowMounted = "allow_mounted"
 	RobotsTxt    = "robots_txt"
@@ -24,22 +23,11 @@ const (
 	HideStorageDetailsInManagePage = "hide_storage_details_in_manage_page"
 	StorageDetailsTimeoutSeconds   = "storage_details_timeout_seconds"
 
-	// preview
-	TextTypes                     = "text_types"
-	AudioTypes                    = "audio_types"
-	VideoTypes                    = "video_types"
-	ImageTypes                    = "image_types"
-	ProxyTypes                    = "proxy_types"
-	ProxyIgnoreHeaders            = "proxy_ignore_headers"
-	AudioAutoplay                 = "audio_autoplay"
-	VideoAutoplay                 = "video_autoplay"
-	PreviewDownloadByDefault      = "preview_download_by_default"
-	PreviewArchivesByDefault      = "preview_archives_by_default"
-	SharePreviewDownloadByDefault = "share_preview_download_by_default"
-	SharePreviewArchivesByDefault = "share_preview_archives_by_default"
-	ReadMeAutoRender              = "readme_autorender"
-	FilterReadMeScripts           = "filter_readme_scripts"
-	NonEFSZipEncoding             = "non_efs_zip_encoding"
+	ProxyTypes          = "proxy_types"
+	ProxyIgnoreHeaders  = "proxy_ignore_headers"
+	ReadMeAutoRender    = "readme_autorender"
+	FilterReadMeScripts = "filter_readme_scripts"
+	NonEFSZipEncoding   = "non_efs_zip_encoding"
 
 	// response
 	FileOpenMode               = "file_open_mode"
@@ -62,10 +50,6 @@ const (
 	ForwardDirectLinkParams = "forward_direct_link_params"
 	IgnoreDirectLinkParams  = "ignore_direct_link_params"
 	WebauthnLoginEnabled    = "webauthn_login_enabled"
-	SharePreview            = "share_preview"
-	ShareArchivePreview     = "share_archive_preview"
-	ShareForceProxy         = "share_force_proxy"
-	ShareSummaryContent     = "share_summary_content"
 	HandleHookAfterWriting  = "handle_hook_after_writing"
 	HandleHookRateLimit     = "handle_hook_rate_limit"
 	IgnoreSystemFiles       = "ignore_system_files"
@@ -136,7 +120,6 @@ const (
 	RequestHeaderKey
 	UserAgentKey
 	PathKey
-	SharingIDKey
 	SkipHookKey
 	DirectUploadContentTypeKey
 	SkipNoOverwriteKey

@@ -68,7 +68,6 @@ func NewMainDriver() (*FtpMainDriver, error) {
 			DisableMLSD:              false,
 			DisableMLST:              false,
 			DisableMFMT:              true,
-			Banner:                   setting.GetStr(conf.Announcement),
 			TLSRequired:              tlsRequired,
 			DisableLISTArgs:          false,
 			DisableSite:              false,

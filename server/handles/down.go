@@ -141,7 +141,7 @@ func canProxy(storage driver.Driver, filename string) bool {
 	if utils.SliceContains(conf.SlicesMap[conf.ProxyTypes], utils.Ext(filename)) {
 		return true
 	}
-	if utils.SliceContains(conf.SlicesMap[conf.TextTypes], utils.Ext(filename)) {
+	if utils.IsTextFile(filename) {
 		return true
 	}
 	return false

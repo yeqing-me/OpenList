@@ -41,7 +41,7 @@ func FsMkdir(c *gin.Context) {
 		common.ErrorResp(c, err, 500, true)
 		return
 	}
-	if !user.CanWriteContent() && !common.CanWriteContentBypassUserPerms(parentMeta, parentPath) {
+	if !user.CanWriteContent() {
 		common.ErrorResp(c, errs.PermissionDenied, 403)
 		return
 	}

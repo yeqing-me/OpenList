@@ -27,7 +27,7 @@ func Mkdir(ctx context.Context, path string) error {
 	if err != nil && !errors.Is(errors.Cause(err), errs.MetaNotFound) {
 		return err
 	}
-	if !user.CanWriteContent() && !common.CanWriteContentBypassUserPerms(parentMeta, parentPath) {
+	if !user.CanWriteContent() {
 		return errs.PermissionDenied
 	}
 	if !common.CanWrite(user, parentMeta, parentPath) {

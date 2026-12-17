@@ -9,8 +9,6 @@ type Meta struct {
 	WriteUsersSub bool   `json:"write_users_sub"`
 	Password      string `json:"password"`
 	PSub          bool   `json:"p_sub"`
-	Write         bool   `json:"write"`
-	WSub          bool   `json:"w_sub"`
 	Hide          string `json:"hide"`
 	HSub          bool   `json:"h_sub"`
 	Readme        string `json:"readme"`

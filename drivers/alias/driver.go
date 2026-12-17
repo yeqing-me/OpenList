@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"math/rand"
-	"net/url"
 	stdpath "path"
 	"strings"
 
@@ -463,55 +462,6 @@ func (d *Alias) PutURL(ctx context.Context, dstDir model.Obj, name, url string) 
 		return err
 	}
 	return err
-}
-
-func (d *Alias) GetArchiveMeta(ctx context.Context, obj model.Obj, args model.ArchiveArgs) (model.ArchiveMeta, error) {
-	reqPath := d.getBalancedPath(ctx, obj)
-	if reqPath == "" {
-		return nil, errs.NotFile
-	}
-	meta, err := d.getArchiveMeta(ctx, reqPath, args)
-	if err == nil {
-		return meta, nil
-	}
-	return nil, errs.NotImplement
-}
-
-func (d *Alias) ListArchive(ctx context.Context, obj model.Obj, args model.ArchiveInnerArgs) ([]model.Obj, error) {
-	reqPath := d.getBalancedPath(ctx, obj)
-	if reqPath == "" {
-		return nil, errs.NotFile
-	}
-	l, err := d.listArchive(ctx, reqPath, args)
-	if err == nil {
-		return l, nil
-	}
-	return nil, errs.NotImplement
-}
-
-func (d *Alias) Extract(ctx context.Context, obj model.Obj, args model.ArchiveInnerArgs) (*model.Link, error) {
-	// alias的两个驱动，一个支持驱动提取，一个不支持，如何兼容？
-	// 如果访问的是不支持驱动提取的驱动内的压缩文件，GetArchiveMeta就会返回errs.NotImplement，提取URL前缀就会是/ae，Extract就不会被调用
-	// 如果访问的是支持驱动提取的驱动内的压缩文件，GetArchiveMeta就会返回有效值，提取URL前缀就会是/ad，Extract就会被调用
-	reqPath := d.getBalancedPath(ctx, obj)
-	if reqPath == "" {
-		return nil, errs.NotFile
-	}
-	link, err := d.extract(ctx, reqPath, args)
-	if err != nil {
-		return nil, errs.NotImplement
-	}
-	if link == nil {
-		return &model.Link{
-			URL: fmt.Sprintf("%s/ap%s?inner=%s&pass=%s&sign=%s",
-				common.GetApiUrl(ctx),
-				utils.EncodePath(reqPath, true),
-				utils.EncodePath(args.InnerPath, true),
-				url.QueryEscape(args.Password),
-				sign.SignArchive(reqPath)),
-		}, nil
-	}
-	return link.Clone(), nil
 }
 
 func (d *Alias) ArchiveDecompress(ctx context.Context, srcObj, dstDir model.Obj, args model.ArchiveDecompressArgs) error {

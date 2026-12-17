@@ -4,7 +4,7 @@ const (
 	SINGLE = iota
 	SITE
 	STYLE
-	PREVIEW
+	_ // PREVIEW
 	GLOBAL
 	_
 	INDEX

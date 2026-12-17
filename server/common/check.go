@@ -40,16 +40,6 @@ func CanWrite(user *model.User, meta *model.Meta, path string) bool {
 	return true
 }
 
-func CanWriteContentBypassUserPerms(meta *model.Meta, path string) bool {
-	if meta == nil || !meta.Write {
-		return false
-	}
-	if utils.PathEqual(meta.Path, path) {
-		return true
-	}
-	return utils.IsSubPath(meta.Path, path) && meta.WSub
-}
-
 func CanAccess(user *model.User, meta *model.Meta, reqPath string, password string) bool {
 	// if the reqPath is in hide (only can check the nearest meta) and user can't see hides, can't access
 	if meta != nil && !user.CanSeeHides() && meta.Hide != "" &&

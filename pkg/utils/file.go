@@ -138,19 +138,30 @@ func CreateTempFile(r io.Reader, size int64) (*os.File, error) {
 	return f, nil
 }
 
+var (
+	audioTypes = []string{"mp3", "flac", "ogg", "m4a", "wav", "opus", "wma"}
+	videoTypes = []string{"mp4", "mkv", "avi", "mov", "rmvb", "webm", "flv", "m3u8"}
+	imageTypes = []string{"jpg", "tiff", "jpeg", "png", "gif", "bmp", "svg", "ico", "swf", "webp", "avif"}
+	textTypes  = []string{"txt", "htm", "html", "xml", "java", "properties", "sql", "js", "md", "json", "conf", "ini", "vue", "php", "py", "bat", "gitignore", "yml", "go", "sh", "c", "cpp", "h", "hpp", "tsx", "vtt", "srt", "ass", "rs", "lrc", "strm"}
+)
+
+func IsTextFile(filename string) bool {
+	return SliceContains(textTypes, strings.ToLower(Ext(filename)))
+}
+
 // GetFileType get file type
 func GetFileType(filename string) int {
 	ext := strings.ToLower(Ext(filename))
-	if SliceContains(conf.SlicesMap[conf.AudioTypes], ext) {
+	if SliceContains(audioTypes, ext) {
 		return conf.AUDIO
 	}
-	if SliceContains(conf.SlicesMap[conf.VideoTypes], ext) {
+	if SliceContains(videoTypes, ext) {
 		return conf.VIDEO
 	}
-	if SliceContains(conf.SlicesMap[conf.ImageTypes], ext) {
+	if SliceContains(imageTypes, ext) {
 		return conf.IMAGE
 	}
-	if SliceContains(conf.SlicesMap[conf.TextTypes], ext) {
+	if SliceContains(textTypes, ext) {
 		return conf.TEXT
 	}
 	return conf.UNKNOWN

@@ -15,13 +15,15 @@ func TestCleanupRemovedFeatures(t *testing.T) {
 	d := openTestDB(t, "ol_")
 	db = d
 
-	if err := d.AutoMigrate(&model.User{}, &model.Storage{}, &model.SettingItem{}, &model.TaskItem{}); err != nil {
+	if err := d.AutoMigrate(&model.User{}, &model.Storage{}, &model.Meta{}, &model.SettingItem{}, &model.TaskItem{}); err != nil {
 		t.Fatal(err)
 	}
 	for _, statement := range []string{
 		"ALTER TABLE `ol_users` ADD COLUMN `sso_id` text",
 		"ALTER TABLE `ol_users` ADD COLUMN `allow_ldap` numeric",
 		"ALTER TABLE `ol_storages` ADD COLUMN `seed_policy` text",
+		"ALTER TABLE `ol_meta` ADD COLUMN `write` numeric",
+		"ALTER TABLE `ol_meta` ADD COLUMN `w_sub` numeric",
 	} {
 		if err := d.Exec(statement).Error; err != nil {
 			t.Fatal(err)
@@ -46,6 +48,13 @@ func TestCleanupRemovedFeatures(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := d.Exec("UPDATE `ol_storages` SET `seed_policy` = ? WHERE `id` = ?", "inherit", storage.ID).Error; err != nil {
+		t.Fatal(err)
+	}
+	meta := model.Meta{Path: "/folder", ReadUsers: []uint{1}}
+	if err := d.Create(&meta).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := d.Exec("UPDATE `ol_meta` SET `write` = ?, `w_sub` = ? WHERE `id` = ?", 1, 1, meta.ID).Error; err != nil {
 		t.Fatal(err)
 	}
 
@@ -103,6 +112,8 @@ func TestCleanupRemovedFeatures(t *testing.T) {
 		{&model.User{}, "sso_id"},
 		{&model.User{}, "allow_ldap"},
 		{&model.Storage{}, "seed_policy"},
+		{&model.Meta{}, "write"},
+		{&model.Meta{}, "w_sub"},
 	} {
 		if migrator.HasColumn(column.model, column.column) {
 			t.Errorf("legacy column %s still exists", column.column)
@@ -122,6 +133,13 @@ func TestCleanupRemovedFeatures(t *testing.T) {
 	}
 	if gotStorage.MountPath != storage.MountPath || gotStorage.Driver != storage.Driver {
 		t.Errorf("storage row changed: %+v", gotStorage)
+	}
+	var gotMeta model.Meta
+	if err := d.First(&gotMeta, meta.ID).Error; err != nil {
+		t.Fatalf("meta row lost after column cleanup: %v", err)
+	}
+	if gotMeta.Path != meta.Path {
+		t.Errorf("meta row changed: %+v", gotMeta)
 	}
 
 	if err := CleanupRemovedFeatures(); err != nil {

@@ -2,7 +2,6 @@ package archives
 
 import (
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -11,7 +10,6 @@ import (
 	"github.com/yeqing-me/OpenList/v4/internal/archive/tool"
 	"github.com/yeqing-me/OpenList/v4/internal/model"
 	"github.com/yeqing-me/OpenList/v4/internal/stream"
-	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
 type Archives struct {
@@ -26,69 +24,6 @@ func (Archives) AcceptedExtensions() []string {
 
 func (Archives) AcceptedMultipartExtensions() map[string]tool.MultipartExtension {
 	return map[string]tool.MultipartExtension{}
-}
-
-func (Archives) GetMeta(ss []*stream.SeekableStream, args model.ArchiveArgs) (model.ArchiveMeta, error) {
-	fsys, err := getFs(ss[0], args)
-	if err != nil {
-		return nil, err
-	}
-	files, err := fsys.ReadDir(".")
-	if err != nil {
-		return nil, filterPassword(err)
-	}
-
-	tree := make([]model.ObjTree, 0, len(files))
-	for _, file := range files {
-		info, err := file.Info()
-		if err != nil {
-			continue
-		}
-		tree = append(tree, &model.ObjectTree{Object: *toModelObj(info)})
-	}
-	return &model.ArchiveMetaInfo{
-		Comment:   "",
-		Encrypted: false,
-		Tree:      tree,
-	}, nil
-}
-
-func (Archives) List(ss []*stream.SeekableStream, args model.ArchiveInnerArgs) ([]model.Obj, error) {
-	fsys, err := getFs(ss[0], args.ArchiveArgs)
-	if err != nil {
-		return nil, err
-	}
-	innerPath := strings.TrimPrefix(args.InnerPath, "/")
-	if innerPath == "" {
-		innerPath = "."
-	}
-	obj, err := fsys.ReadDir(innerPath)
-	if err != nil {
-		return nil, filterPassword(err)
-	}
-	return utils.SliceConvert(obj, func(src os.DirEntry) (model.Obj, error) {
-		info, err := src.Info()
-		if err != nil {
-			return nil, err
-		}
-		return toModelObj(info), nil
-	})
-}
-
-func (Archives) Extract(ss []*stream.SeekableStream, args model.ArchiveInnerArgs) (io.ReadCloser, int64, error) {
-	fsys, err := getFs(ss[0], args.ArchiveArgs)
-	if err != nil {
-		return nil, 0, err
-	}
-	file, err := fsys.Open(strings.TrimPrefix(args.InnerPath, "/"))
-	if err != nil {
-		return nil, 0, filterPassword(err)
-	}
-	stat, err := file.Stat()
-	if err != nil {
-		return nil, 0, filterPassword(err)
-	}
-	return file, stat.Size(), nil
 }
 
 func (Archives) Decompress(ss []*stream.SeekableStream, outputPath string, args model.ArchiveInnerArgs, up model.UpdateProgress) error {
