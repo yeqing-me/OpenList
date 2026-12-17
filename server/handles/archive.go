@@ -380,10 +380,15 @@ func proxyInternalExtract(c *gin.Context, rc io.ReadCloser, size int64, fileName
 		"Referrer-Policy": "no-referrer",
 		"Cache-Control":   "max-age=0, no-cache, no-store, must-revalidate",
 	}
-	headers["Content-Disposition"] = utils.GenerateContentDisposition(fileName)
+	if disposition, ok := common.ContentDisposition(fileName); ok {
+		headers["Content-Disposition"] = disposition
+	}
 	contentType := c.Request.Header.Get("Content-Type")
 	if contentType == "" {
 		contentType = utils.GetMimeType(fileName)
+	}
+	if extensionType, ok := common.ExtensionContentType(fileName); ok {
+		contentType = extensionType
 	}
 	c.DataFromReader(200, size, contentType, rc, headers)
 }

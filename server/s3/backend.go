@@ -23,6 +23,7 @@ import (
 	"github.com/yeqing-me/OpenList/v4/internal/stream"
 	"github.com/yeqing-me/OpenList/v4/pkg/http_range"
 	"github.com/yeqing-me/OpenList/v4/pkg/utils"
+	"github.com/yeqing-me/OpenList/v4/server/common"
 	"github.com/OpenListTeam/gofakes3"
 	"github.com/ncw/swift/v2"
 	log "github.com/sirupsen/logrus"
@@ -206,9 +207,8 @@ func (b *s3Backend) GetObject(ctx context.Context, bucketName, objectName string
 	}
 
 	meta := map[string]string{
-		"Last-Modified":       node.ModTime().Format(timeFormat),
-		"Content-Disposition": utils.GenerateContentDisposition(file.GetName()),
-		"Content-Type":        utils.GetMimeType(fp),
+		"Last-Modified": node.ModTime().Format(timeFormat),
+		"Content-Type":  utils.GetMimeType(fp),
 	}
 
 	if val, ok := b.meta.Load(fp); ok {
@@ -216,6 +216,9 @@ func (b *s3Backend) GetObject(ctx context.Context, bucketName, objectName string
 		for k, v := range metaMap {
 			meta[k] = v
 		}
+	}
+	if disposition, ok := common.ContentDisposition(file.GetName()); ok {
+		meta["Content-Disposition"] = disposition
 	}
 	closers := utils.NewClosers(rd, link)
 

@@ -41,6 +41,15 @@ const (
 	FilterReadMeScripts           = "filter_readme_scripts"
 	NonEFSZipEncoding             = "non_efs_zip_encoding"
 
+	// response
+	FileOpenMode               = "file_open_mode"
+	FileOpenModeFollowUpstream = "follow_upstream"
+	FileOpenModeInline         = "inline"
+	FileOpenModeDownload       = "download"
+	PassResponseHeaders        = "pass_response_headers"
+	ContentTypeByExtension     = "content_type_by_extension"
+	ContentTypeMapping         = "content_type_mapping"
+
 	// global
 	HideFiles               = "hide_files"
 	CustomizeHead           = "customize_head"

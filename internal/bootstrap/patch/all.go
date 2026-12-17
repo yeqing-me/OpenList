@@ -1,6 +1,7 @@
 package patch
 
 import (
+	"github.com/yeqing-me/OpenList/v4/internal/bootstrap/patch/v1_0_1"
 	"github.com/yeqing-me/OpenList/v4/internal/bootstrap/patch/v3_24_0"
 	"github.com/yeqing-me/OpenList/v4/internal/bootstrap/patch/v3_32_0"
 	"github.com/yeqing-me/OpenList/v4/internal/bootstrap/patch/v3_41_0"
@@ -45,6 +46,12 @@ var UpgradePatches = []VersionPatches{
 		Patches: []func(){
 			v4_1_9.EnableWebDavProxy,
 			v4_1_9.ResetSkipTlsVerify,
+		},
+	},
+	{
+		Version: "v1.0.1",
+		Patches: []func(){
+			v1_0_1.CleanupRemovedFeatures,
 		},
 	},
 }

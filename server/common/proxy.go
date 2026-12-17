@@ -17,6 +17,23 @@ import (
 	"github.com/yeqing-me/OpenList/v4/pkg/utils"
 )
 
+var passthroughResponseHeaders = map[string]struct{}{
+	"accept-ranges":       {},
+	"cache-control":       {},
+	"content-disposition": {},
+	"content-encoding":    {},
+	"content-language":    {},
+	"content-length":      {},
+	"content-location":    {},
+	"content-md5":         {},
+	"content-range":       {},
+	"content-type":        {},
+	"etag":                {},
+	"expires":             {},
+	"last-modified":       {},
+	"vary":                {},
+}
+
 func Proxy(w http.ResponseWriter, r *http.Request, link *model.Link, file model.Obj) error {
 	// if link.MFile != nil {
 	// 	attachHeader(w, file, link)
@@ -54,8 +71,13 @@ func Proxy(w http.ResponseWriter, r *http.Request, link *model.Link, file model.
 	}
 	defer res.Body.Close()
 
-	maps.Copy(w.Header(), res.Header)
-	w.Header().Set("Content-Disposition", utils.GenerateContentDisposition(file.GetName()))
+	copyResponseHeaders(w.Header(), res.Header)
+	if disposition, ok := ContentDisposition(file.GetName()); ok {
+		w.Header().Set("Content-Disposition", disposition)
+	}
+	if contentType, ok := ExtensionContentType(file.GetName()); ok {
+		w.Header().Set("Content-Type", contentType)
+	}
 	w.WriteHeader(res.StatusCode)
 	if r.Method == http.MethodHead {
 		return nil
@@ -67,21 +89,57 @@ func Proxy(w http.ResponseWriter, r *http.Request, link *model.Link, file model.
 	})
 	return err
 }
+func copyResponseHeaders(dst, src http.Header) {
+	if conf.PassResponseHeadersEnabled() {
+		maps.Copy(dst, src)
+		return
+	}
+	for key, values := range src {
+		if _, ok := passthroughResponseHeaders[strings.ToLower(key)]; ok {
+			dst[key] = values
+		}
+	}
+}
+
+func ExtensionContentType(fileName string) (string, bool) {
+	if !conf.ContentTypeByExtensionEnabled() {
+		return "", false
+	}
+	if contentType, ok := conf.GetContentTypeByExtension(utils.Ext(fileName)); ok {
+		return contentType, true
+	}
+	return utils.GetMimeType(fileName), true
+}
+
+func ContentDisposition(fileName string) (string, bool) {
+	switch conf.GetFileOpenMode() {
+	case conf.FileOpenModeInline:
+		return "inline", true
+	case conf.FileOpenModeDownload:
+		return utils.GenerateContentDisposition(fileName), true
+	default:
+		return "", false
+	}
+}
+
 func attachHeader(w http.ResponseWriter, file model.Obj, link *model.Link) {
 	fileName := file.GetName()
-	w.Header().Set("Content-Disposition", utils.GenerateContentDisposition(fileName))
-	w.Header().Set("Content-Type", utils.GetMimeType(fileName))
+	if disposition, ok := ContentDisposition(fileName); ok {
+		w.Header().Set("Content-Disposition", disposition)
+	}
+	contentType := link.Header.Get("Content-Type")
+	if len(contentType) == 0 {
+		contentType = utils.GetMimeType(fileName)
+	}
+	if extensionType, ok := ExtensionContentType(fileName); ok {
+		contentType = extensionType
+	}
+	w.Header().Set("Content-Type", contentType)
 	size := link.ContentLength
 	if size <= 0 {
 		size = file.GetSize()
 	}
 	w.Header().Set("Etag", GetEtag(file, size))
-	contentType := link.Header.Get("Content-Type")
-	if len(contentType) > 0 {
-		w.Header().Set("Content-Type", contentType)
-	} else {
-		w.Header().Set("Content-Type", utils.GetMimeType(fileName))
-	}
 }
 func GetEtag(file model.Obj, size int64) string {
 	hash := ""

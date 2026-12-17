@@ -85,6 +85,37 @@ var settingItemHooks = map[string]SettingItemHook{
 		conf.SlicesMap[conf.IgnoreDirectLinkParams] = strings.Split(item.Value, ",")
 		return nil
 	},
+	conf.FileOpenMode: func(item *model.SettingItem) error {
+		conf.SetFileOpenMode(item.Value)
+		return nil
+	},
+	conf.PassResponseHeaders: func(item *model.SettingItem) error {
+		conf.SetPassResponseHeadersEnabled(item.Value == "true" || item.Value == "1")
+		return nil
+	},
+	conf.ContentTypeByExtension: func(item *model.SettingItem) error {
+		conf.SetContentTypeByExtensionEnabled(item.Value == "true" || item.Value == "1")
+		return nil
+	},
+	conf.ContentTypeMapping: func(item *model.SettingItem) error {
+		mapping := make(map[string]string)
+		if strings.TrimSpace(item.Value) != "" {
+			if err := utils.Json.UnmarshalFromString(item.Value, &mapping); err != nil {
+				return fmt.Errorf("invalid content type mapping: %v", err)
+			}
+		}
+		normalized := make(map[string]string, len(mapping))
+		for ext, contentType := range mapping {
+			key := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(ext), "."))
+			value := strings.TrimSpace(contentType)
+			if key == "" || value == "" {
+				return fmt.Errorf("invalid content type mapping entry %q: %q", ext, contentType)
+			}
+			normalized[key] = value
+		}
+		conf.SetContentTypeMapping(normalized)
+		return nil
+	},
 	conf.MultipartChunkSize: func(item *model.SettingItem) error {
 		size, err := strconv.Atoi(strings.TrimSpace(item.Value))
 		if err != nil || size < 1 {

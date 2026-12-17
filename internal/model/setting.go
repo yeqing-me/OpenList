@@ -13,6 +13,9 @@ const (
 	S3
 	FTP
 	TRAFFIC
+	_ // MEDIA
+	_ // TRANSCODE
+	RESPONSE
 )
 
 const (
