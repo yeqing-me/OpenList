@@ -41,6 +41,9 @@ func GetPublicSettingsMap() map[string]string {
 	for _, item := range items {
 		pSettings[item.Key] = item.Value
 	}
+	if guest, err := GetGuest(); err == nil {
+		pSettings["guest_login_enabled"] = strconv.FormatBool(!guest.Disabled)
+	}
 	return pSettings
 }
 
